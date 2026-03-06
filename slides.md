@@ -1,1174 +1,824 @@
 ---
 theme: seriph
-background: https://cover.sli.dev
-title: The Saturday Lab - Frontend Team
+background: https://images.unsplash.com/photo-1518770660439-4636190af475?w=1920&q=80
+title: SprintFlow – Automated Sprint Planning & Git Tracking
 info: |
-  ## The Saturday Lab
-  Monthly Learning & Revision Session
-  Frontend Team Presentation - Mobile App Setup
+  ## SprintFlow
+  Automated Agile Workflow System
+  Sprint Planning · Git Tracking · Auto Reports
 class: text-center
 drawings:
   persist: false
 transition: slide-left
 mdc: true
-duration: 45min
 ---
 
-# The Saturday Lab
+<div class="abs-tl m-8">
+  <div class="text-xs opacity-50 uppercase tracking-widest font-bold">SprintFlow</div>
+</div>
 
-Monthly Learning & Revision Session
+# SprintFlow
 
-**Frontend Team Presentation**
+<div class="text-2xl opacity-80 mt-2 mb-6">Automated Sprint Planning & Git-Based Task Tracking</div>
 
-<div class="pt-12">
-  <span @click="$slidev.nav.next" class="px-2 py-1 rounded cursor-pointer" hover:bg="white op-10">
-    Press Space for next page <carbon:arrow-right class="inline"/>
+<div class="grid grid-cols-3 gap-4 mt-8 text-sm">
+  <div class="bg-white/10 rounded-xl p-3 backdrop-blur">🗂️ Auto Sprint Planning</div>
+  <div class="bg-white/10 rounded-xl p-3 backdrop-blur">⚡ Git-Linked Tracking</div>
+  <div class="bg-white/10 rounded-xl p-3 backdrop-blur">📊 Live Dashboard</div>
+</div>
+
+<div class="pt-10">
+  <span @click="$slidev.nav.next" class="px-4 py-2 rounded-full bg-blue-500/30 border border-blue-400/40 cursor-pointer hover:bg-blue-500/50 transition text-sm">
+    Start Presentation →
   </span>
 </div>
 
-<div class="abs-br m-6 flex gap-2">
-  <a href="https://github.com/slidevjs/slidev" target="_blank" alt="GitHub" title="Open in GitHub"
-    class="text-xl slidev-icon-btn opacity-50 !border-none !hover:text-white">
-    <carbon-logo-github />
-  </a>
-</div>
-
-<!--
-Welcome to The Saturday Lab - our monthly learning session where we share knowledge and grow together as a team.
-Today's focus: Frontend Mobile App Setup with React Native
--->
-
 ---
+layout: center
+class: text-center
 transition: fade-out
-layout: center
-class: text-center
 ---
 
-# Project Context
+# The Problem We're Solving
 
-<div class="text-2xl pt-8">
-  <v-click>
-    <div class="pb-4">📱 Mobile App</div>
-  </v-click>
-  <v-click>
-    <div class="text-xl opacity-80">Built with React Native</div>
-  </v-click>
+<div class="grid grid-cols-2 gap-6 mt-8 text-left max-w-3xl mx-auto">
+
+<div v-click class="bg-red-500/10 border border-red-500/30 rounded-xl p-4">
+  <div class="text-red-400 font-bold mb-2">😩 Manual Sprint Planning</div>
+  <div class="text-sm opacity-80">Team leads spend hours every month manually dividing tasks into sprints and assigning developers. Tedious and error-prone.</div>
 </div>
 
-<!--
-Our project is a mobile application built with React Native, targeting both iOS and Android platforms.
-This session will cover the key technologies and patterns we're using.
--->
-
----
-layout: two-cols
-layoutClass: gap-8
----
-
-# Table of Contents
-
-<Toc minDepth="1" maxDepth="2" />
-
-::right::
-
-<div class="pt-12 text-sm opacity-75">
-
-### Topics Covered
-
-- Styling with NativeWind
-- Component Architecture
-- Navigation Patterns
-- State Management
-- Flow Design
-
+<div v-click class="bg-red-500/10 border border-red-500/30 rounded-xl p-4">
+  <div class="text-red-400 font-bold mb-2">🔍 No Real-Time Tracking</div>
+  <div class="text-sm opacity-80">No clear visibility on who is doing what, what is done, and what is pending — until someone manually updates a spreadsheet.</div>
 </div>
 
-<!--
-We'll cover a comprehensive range of topics from styling to state management and user flow design.
--->
+<div v-click class="bg-red-500/10 border border-red-500/30 rounded-xl p-4">
+  <div class="text-red-400 font-bold mb-2">🔀 Git & Tasks are Disconnected</div>
+  <div class="text-sm opacity-80">Developers commit code but task boards never update automatically. Status updates require manual effort.</div>
+</div>
+
+<div v-click class="bg-red-500/10 border border-red-500/30 rounded-xl p-4">
+  <div class="text-red-400 font-bold mb-2">📧 Manual Reporting</div>
+  <div class="text-sm opacity-80">Project owners must chase developers for updates. End-of-sprint reports are written manually and often delayed.</div>
+</div>
+
+<div v-click class="bg-red-500/10 border border-red-500/30 rounded-xl p-4">
+  <div class="text-red-400 font-bold mb-2">😶 Poor Owner Visibility</div>
+  <div class="text-sm opacity-80">Project owners have zero live insight into progress. They depend on meetings and Viber messages that get lost.</div>
+</div>
+
+<div v-click class="bg-red-500/10 border border-red-500/30 rounded-xl p-4">
+  <div class="text-red-400 font-bold mb-2">📅 Plans Forgotten Over Time</div>
+  <div class="text-sm opacity-80">Monthly plans exist only in someone's head or a document. Everyday task clarity is missing — devs are confused what to do next.</div>
+</div>
+
+</div>
 
 ---
 layout: center
+class: text-center
+transition: fade
 ---
 
-# NativeWind
+# ✅ SprintFlow Solves All of This
 
-## Tailwind CSS for React Native
+<div class="grid grid-cols-3 gap-5 mt-8 text-left max-w-4xl mx-auto">
 
-<div class="grid grid-cols-2 gap-8 pt-8">
-  <div v-click>
-    <div class="text-4xl pb-2">🎨</div>
-    <div class="text-sm">Utility-first styling</div>
-  </div>
-  <div v-click>
-    <div class="text-4xl pb-2">⚡</div>
-    <div class="text-sm">Familiar syntax</div>
-  </div>
-  <div v-click>
-    <div class="text-4xl pb-2">📱</div>
-    <div class="text-sm">Cross-platform</div>
-  </div>
-  <div v-click>
-    <div class="text-4xl pb-2">🚀</div>
-    <div class="text-sm">Fast development</div>
-  </div>
+<div v-click class="bg-green-500/10 border border-green-500/30 rounded-xl p-4">
+  <div class="text-3xl mb-2">🤖</div>
+  <div class="text-green-400 font-bold mb-1">Auto Sprint Generation</div>
+  <div class="text-xs opacity-75">Input tasks once → system auto-distributes into sprints and assigns developers evenly</div>
 </div>
 
-<!--
-NativeWind brings the power of Tailwind CSS to React Native.
-It provides a utility-first approach that works seamlessly across iOS, Android, and Web.
--->
+<div v-click class="bg-blue-500/10 border border-blue-500/30 rounded-xl p-4">
+  <div class="text-3xl mb-2">⚡</div>
+  <div class="text-blue-400 font-bold mb-1">Git Commit → Task Done</div>
+  <div class="text-xs opacity-75">Commit with a task reference and the dashboard updates automatically. Zero manual status update</div>
+</div>
+
+<div v-click class="bg-purple-500/10 border border-purple-500/30 rounded-xl p-4">
+  <div class="text-3xl mb-2">📊</div>
+  <div class="text-purple-400 font-bold mb-1">Live Dashboard</div>
+  <div class="text-xs opacity-75">Project owners see real-time sprint status, developer progress and burndown charts anytime</div>
+</div>
+
+<div v-click class="bg-yellow-500/10 border border-yellow-500/30 rounded-xl p-4">
+  <div class="text-3xl mb-2">📅</div>
+  <div class="text-yellow-400 font-bold mb-1">Daily Task Planner</div>
+  <div class="text-xs opacity-75">Every developer knows exactly what to work on today — no confusion, no meetings needed</div>
+</div>
+
+<div v-click class="bg-orange-500/10 border border-orange-500/30 rounded-xl p-4">
+  <div class="text-3xl mb-2">📩</div>
+  <div class="text-orange-400 font-bold mb-1">Auto Email Reports</div>
+  <div class="text-xs opacity-75">Sprint deadline hits → owner gets a full report with completed tasks, failures, and commit links</div>
+</div>
+
+<div v-click class="bg-teal-500/10 border border-teal-500/30 rounded-xl p-4">
+  <div class="text-3xl mb-2">🔔</div>
+  <div class="text-teal-400 font-bold mb-1">Smart Notifications</div>
+  <div class="text-xs opacity-75">Alerts for overdue tasks, inactive developers, and sprint deadlines — sent to Viber/Email automatically</div>
+</div>
+
+</div>
 
 ---
 layout: default
+transition: slide-up
 ---
 
-# Why NativeWind?
+# User Roles
+
+<div class="grid grid-cols-2 gap-10 mt-4">
+
+<div>
+
+## 👑 Project Owner
 
 <v-clicks>
 
-- ⚡ **Faster UI development** - Write styles quickly with utility classes
-- 🎯 **Consistent design system** - Unified styling approach across the app
-- 📝 **Less custom StyleSheet code** - Reduce boilerplate and maintenance
-- 🤝 **Easy collaboration** - Web and mobile devs speak the same language
-- 🔄 **Reuse Tailwind knowledge** - Leverage existing expertise
+- **Creates** projects with start/end dates
+- **Inputs** the full monthly task list
+- **Assigns** developers to the project
+- **Views** live owner dashboard
+- **Receives** automated sprint reports
+- Sees progress without asking anyone
 
 </v-clicks>
 
-<div v-click class="mt-8 p-4 bg-blue-500/10 rounded">
+</div>
 
-```jsx
-// Before: StyleSheet
-<View style={styles.container}>
-  <Text style={styles.title}>Hello</Text>
-</View>
+<div>
 
-// After: NativeWind
-<View className="flex-1 items-center justify-center">
-  <Text className="text-2xl font-bold">Hello</Text>
-</View>
-```
+## 👨‍💻 Developer
+
+<v-clicks>
+
+- **Views** their assigned tasks for each sprint
+- **Sees** today's specific tasks clearly
+- **Completes** tasks by making Git commits
+- **Tracks** personal sprint progress
+- Gets notification when tasks are overdue
+- No manual status update needed
+
+</v-clicks>
 
 </div>
 
-<!--
-NativeWind significantly improves developer experience by reducing the amount of custom StyleSheet code.
-Teams familiar with Tailwind can immediately be productive in React Native projects.
--->
+</div>
+
+<div v-click class="mt-8 p-4 bg-blue-500/10 rounded-xl border border-blue-500/30 text-sm text-center">
+  💡 Both roles work through one unified system — No separate tools, no spreadsheets
+</div>
 
 ---
 layout: default
+transition: slide-left
 ---
 
-# NativeWind Setup
+# Project Setup Flow
+
+<div class="grid grid-cols-2 gap-8 mt-4">
+
+<div>
+
+### Project Owner Creates a Project
 
 <v-clicks depth="2">
 
-1. **Install dependencies**
-   ```bash
-   npm install nativewind tailwindcss
-   ```
-
-2. **Configure Babel plugin**
-   ```js
-   // babel.config.js
-   plugins: ["nativewind/babel"]
-   ```
-
-3. **Setup Tailwind config**
-   ```js
-   // tailwind.config.js
-   content: ["./App.{js,jsx,ts,tsx}", "./src/**/*.{js,jsx,ts,tsx}"]
-   ```
-
-4. **Enable className support**
-   ```tsx
-   import { View, Text } from 'react-native'
-   // className prop now available!
-   ```
+1. **Project Name** — e.g. "Ecommerce Store"
+2. **Start & End Date** — e.g. April 1 → April 30
+3. **Working Days** — Pick from calendar (select custom working days)
+4. **Total Developers** — e.g. 3 developers
+5. **Sprint Duration** — Auto-calculated from working days
+6. **Segments / Teams** — e.g. App, Web, Admin API
 
 </v-clicks>
 
-<!--
-Setting up NativeWind is straightforward - install packages, configure Babel, set up Tailwind config with proper content paths, and you're ready to use className in your components.
--->
+</div>
+
+<div v-click>
+
+### Auto-Generated Result
+
+```
+Project: Ecommerce Store
+Month:   April 2025
+Working Days: 22 days
+Developers: 3
+
+─────────────────────────────
+Sprint 1 → April 1  – April 8  (6 days)
+Sprint 2 → April 9  – April 16 (6 days)
+Sprint 3 → April 17 – April 24 (6 days)
+Sprint 4 → April 25 – April 30 (4 days)
+─────────────────────────────
+Total Sprints: 4
+```
+
+</div>
+
+</div>
+
+---
+layout: default
+transition: slide-up
+---
+
+# Task Input System
+
+<div class="grid grid-cols-2 gap-8 mt-4">
+
+<div>
+
+### Owner Inputs Task List (per Segment)
+
+```
+📱 App Tasks
+1. Bottom navigation setup
+2. Home screen layout
+3. Product listing page
+4. Product details page
+5. Cart functionality
+6. Checkout flow
+7. Order success screen
+
+🌐 Web Tasks
+1. Homepage UI
+2. Category page
+3. Product page
+4. Search results
+
+⚙️ Admin API
+1. Product CRUD API
+2. Order management API
+3. User auth API
+```
+
+</div>
+
+<div>
+
+### Optional Fields per Task
+
+<v-clicks>
+
+- **Title** — Short descriptive name
+- **Description** — Full details of what to build
+- **Priority** — 🔴 High / 🟡 Medium / 🟢 Low
+- **Estimated Time** — Hours or story points
+- **Segment** — App / Web / Admin / API
+
+</v-clicks>
+
+<div v-click class="mt-6 p-3 bg-green-500/10 border border-green-500/30 rounded-xl text-sm">
+  ✅ Tasks are grouped by segment and then distributed into sprints automatically
+</div>
+
+</div>
+
+</div>
 
 ---
 layout: center
 class: text-center
+transition: fade
 ---
 
-# Reusable Components
+# ⚡ Automatic Sprint Generator
 
-<div class="text-xl pt-4 opacity-80">
-Build once, use everywhere
+<div class="grid grid-cols-3 gap-6 mt-8 text-left max-w-4xl mx-auto">
+
+<div v-click class="bg-blue-500/10 border border-blue-500/30 rounded-xl p-5">
+  <div class="text-4xl text-center mb-3">📅</div>
+  <div class="font-bold text-blue-300 mb-2">Step 1: Count Working Days</div>
+  <div class="text-sm opacity-80">System counts non-holiday, non-weekend days selected by the owner on the calendar</div>
+  <div class="mt-3 text-xs bg-black/20 rounded p-2">April → 22 working days selected</div>
 </div>
 
-<div class="grid grid-cols-3 gap-6 pt-12">
-  <div v-click class="p-4">
-    <div class="text-3xl pb-2">🔧</div>
-    <div class="text-sm font-bold">Shared UI & Logic</div>
+<div v-click class="bg-purple-500/10 border border-purple-500/30 rounded-xl p-5">
+  <div class="text-4xl text-center mb-3">🔀</div>
+  <div class="font-bold text-purple-300 mb-2">Step 2: Generate Sprints</div>
+  <div class="text-sm opacity-80">Based on sprint duration preference, system auto-creates sprint blocks covering the full month</div>
+  <div class="mt-3 text-xs bg-black/20 rounded p-2">22 days ÷ 5 = 4 sprints (last sprint may vary)</div>
+</div>
+
+<div v-click class="bg-green-500/10 border border-green-500/30 rounded-xl p-5">
+  <div class="text-4xl text-center mb-3">👥</div>
+  <div class="font-bold text-green-300 mb-2">Step 3: Assign Tasks</div>
+  <div class="text-sm opacity-80">Tasks are distributed evenly across developers per sprint, respecting segment ownership</div>
+  <div class="mt-3 text-xs bg-black/20 rounded p-2">Dev A → 7 tasks, Dev B → 7 tasks, Dev C → 6 tasks</div>
+</div>
+
+</div>
+
+<div v-click class="mt-8 text-sm opacity-75">
+  🔄 If tasks are incomplete, they carry over to the next sprint automatically
+</div>
+
+---
+layout: default
+transition: slide-left
+---
+
+# Day-Wise Task Planner
+
+Each developer knows exactly what to do every day
+
+<div class="mt-4 text-sm">
+
+| Day | 👨‍💻 Dev A (App) | 👨‍💻 Dev B (Web) | 👨‍💻 Dev C (API) |
+|-----|----------------|----------------|----------------|
+| **Day 1** | Bottom navigation setup | Homepage UI layout | Product CRUD API |
+| **Day 2** | Home screen layout | Category page design | Order management API |
+| **Day 3** | Product listing page | Product page design | User auth API |
+| **Day 4** | Product details page | Search results page | Cart API endpoints |
+| **Day 5** | Cart functionality | Payment UI integration | Payment gateway API |
+| **Day 6** | Checkout flow | Checkout page design | Order status API |
+
+</div>
+
+<div v-click class="mt-4 p-3 bg-yellow-500/10 border border-yellow-500/30 rounded-xl text-sm text-center">
+  📱 Developers see this in their personal dashboard — no ambiguity about what to work on each day
+</div>
+
+---
+layout: default
+transition: slide-up
+---
+
+# Git Integration — How It Works
+
+<div class="grid grid-cols-2 gap-8 mt-4">
+
+<div>
+
+### Developer Makes a Commit
+
+```bash
+# Option 1: Task title reference
+git commit -m "task: Homepage UI completed"
+
+# Option 2: Task ID reference  
+git commit -m "TASK-12 Cart functionality done"
+
+# Option 3: Sprint + Task reference
+git commit -m "[SP1-03] Product listing page done"
+```
+
+<v-click>
+
+### GitLab / GitHub Webhook
+
+```
+Commit pushed → Webhook fires →
+Backend receives payload →
+Parse task reference from message →
+Match with task in database →
+Update task status to ✅ Completed
+```
+
+</v-click>
+
+</div>
+
+<div>
+
+<v-clicks>
+
+### Task Status Updates Automatically
+
+<div class="mt-4 space-y-3 text-sm">
+
+<div class="flex items-center gap-3 p-3 bg-gray-500/10 rounded-lg">
+  <span class="text-2xl">⏳</span>
+  <div>
+    <div class="font-bold text-gray-300">Pending</div>
+    <div class="opacity-60">Task assigned, no commit yet</div>
   </div>
-  <div v-click class="p-4">
-    <div class="text-3xl pb-2">♻️</div>
-    <div class="text-sm font-bold">Reduces Duplication</div>
+</div>
+
+<div class="flex items-center gap-3 p-3 bg-yellow-500/10 border border-yellow-500/20 rounded-lg">
+  <span class="text-2xl">🔨</span>
+  <div>
+    <div class="font-bold text-yellow-300">In Progress</div>
+    <div class="opacity-60">Commit detected, not marked done</div>
   </div>
-  <div v-click class="p-4">
-    <div class="text-3xl pb-2">✨</div>
-    <div class="text-sm font-bold">Improves Consistency</div>
+</div>
+
+<div class="flex items-center gap-3 p-3 bg-green-500/10 border border-green-500/20 rounded-lg">
+  <span class="text-2xl">✅</span>
+  <div>
+    <div class="font-bold text-green-300">Completed</div>
+    <div class="opacity-60">Task-reference commit found → auto-closed</div>
   </div>
 </div>
 
-<!--
-Reusable components are the foundation of scalable React Native applications.
-They encapsulate both UI and logic that can be shared across different parts of the app.
--->
+</div>
+
+</v-clicks>
+
+</div>
+
+</div>
 
 ---
 layout: default
+transition: slide-left
 ---
 
-# Why Reusable Components?
+# Sprint Dashboard — Owner View
 
-<div class="grid grid-cols-2 gap-8 pt-4">
+<div class="mt-4 rounded-xl overflow-hidden border border-white/10 shadow-2xl bg-[#0f1117] text-sm">
 
-<div>
+<!-- Top bar -->
+<div class="flex items-center gap-4 px-5 py-3 bg-[#161b27] border-b border-white/10">
+  <div class="text-white font-bold">🗂️ Ecommerce Store</div>
+  <div class="ml-auto flex gap-3 text-xs opacity-60">
+    <span>April 2025</span>
+    <span class="text-green-400">● Live</span>
+  </div>
+</div>
 
-### Benefits
+<!-- Stats Row -->
+<div class="grid grid-cols-4 gap-3 p-4">
+  <div class="bg-blue-500/10 border border-blue-500/20 rounded-lg p-3 text-center">
+    <div class="text-2xl font-bold text-blue-300">24</div>
+    <div class="text-xs opacity-60 mt-1">Total Tasks</div>
+  </div>
+  <div class="bg-green-500/10 border border-green-500/20 rounded-lg p-3 text-center">
+    <div class="text-2xl font-bold text-green-300">14</div>
+    <div class="text-xs opacity-60 mt-1">Completed</div>
+  </div>
+  <div class="bg-yellow-500/10 border border-yellow-500/20 rounded-lg p-3 text-center">
+    <div class="text-2xl font-bold text-yellow-300">7</div>
+    <div class="text-xs opacity-60 mt-1">In Progress</div>
+  </div>
+  <div class="bg-red-500/10 border border-red-500/20 rounded-lg p-3 text-center">
+    <div class="text-2xl font-bold text-red-300">3</div>
+    <div class="text-xs opacity-60 mt-1">Pending</div>
+  </div>
+</div>
 
-<v-clicks>
-
-- 🚀 **Faster feature development**
-  - Don't reinvent the wheel
-  - Focus on business logic
-
-- 🔧 **Easier maintenance**
-  - Fix once, apply everywhere
-  - Centralized updates
-
-</v-clicks>
+<!-- Progress -->
+<div class="px-4 pb-3">
+  <div class="flex justify-between text-xs mb-1 opacity-60">
+    <span>Overall Sprint Progress</span><span>58%</span>
+  </div>
+  <div class="bg-white/10 rounded-full h-2">
+    <div class="bg-gradient-to-r from-blue-500 to-green-400 h-2 rounded-full" style="width:58%"></div>
+  </div>
+</div>
 
 </div>
 
-<div>
-
-<v-clicks>
-
-- 🎨 **Consistent UX**
-  - Same look and feel
-  - Predictable behavior
-
-- 📈 **Scalable architecture**
-  - Grows with your app
-  - Easy to extend
-
-</v-clicks>
-
+<div class="grid grid-cols-3 gap-4 mt-4 text-xs">
+  <div v-click class="bg-white/5 border border-white/10 rounded-lg p-3">
+    <div class="font-bold mb-2">👨‍💻 Dev A — App</div>
+    <div class="space-y-1">
+      <div class="flex justify-between"><span class="opacity-70">Bottom Nav</span><span class="text-green-400">✓ Done</span></div>
+      <div class="flex justify-between"><span class="opacity-70">Home Screen</span><span class="text-green-400">✓ Done</span></div>
+      <div class="flex justify-between"><span class="opacity-70">Product List</span><span class="text-yellow-400">⏳ WIP</span></div>
+    </div>
+  </div>
+  <div v-click class="bg-white/5 border border-white/10 rounded-lg p-3">
+    <div class="font-bold mb-2">👨‍💻 Dev B — Web</div>
+    <div class="space-y-1">
+      <div class="flex justify-between"><span class="opacity-70">Homepage UI</span><span class="text-green-400">✓ Done</span></div>
+      <div class="flex justify-between"><span class="opacity-70">Category Page</span><span class="text-green-400">✓ Done</span></div>
+      <div class="flex justify-between"><span class="opacity-70">Product Page</span><span class="text-red-400">● Pending</span></div>
+    </div>
+  </div>
+  <div v-click class="bg-white/5 border border-white/10 rounded-lg p-3">
+    <div class="font-bold mb-2">👨‍💻 Dev C — API</div>
+    <div class="space-y-1">
+      <div class="flex justify-between"><span class="opacity-70">Product API</span><span class="text-green-400">✓ Done</span></div>
+      <div class="flex justify-between"><span class="opacity-70">Order API</span><span class="text-green-400">✓ Done</span></div>
+      <div class="flex justify-between"><span class="opacity-70">Auth API</span><span class="text-yellow-400">⏳ WIP</span></div>
+    </div>
+  </div>
 </div>
-
-</div>
-
-<div v-click class="mt-8 p-4 bg-green-500/10 rounded text-sm">
-
-**Example:** A custom Button component used across 50+ screens. One update = 50 screens improved instantly.
-
-</div>
-
-<!--
-Reusable components dramatically improve development velocity and code quality.
-They ensure consistency across the app and make maintenance significantly easier.
--->
-
----
-layout: default
----
-
-# Setting Up Reusable Components
-
-<v-clicks depth="2">
-
-1. **Create shared package structure**
-   ```
-   packages/
-     ui/
-       components/
-         Button.tsx
-         Input.tsx
-         Card.tsx
-   ```
-
-2. **Use props-driven design**
-   ```tsx
-   <Button variant="primary" size="lg" onPress={handlePress}>
-     Submit
-   </Button>
-   ```
-
-3. **Avoid app-specific logic**
-   - Keep components generic
-   - Use composition over configuration
-
-4. **Follow atomic design principles**
-   - Atoms → Molecules → Organisms → Templates
-
-</v-clicks>
-
-<!--
-Organize reusable components in a dedicated package or folder.
-Design them to be flexible through props while avoiding tight coupling to specific app features.
--->
 
 ---
 layout: default
+transition: slide-up
 ---
 
-# Basic App Setup (React Native)
+# Project Sprint View 
 
-<div class="grid grid-cols-2 gap-6">
+<div class="mt-2 rounded-xl overflow-hidden border border-white/10 text-xs shadow-2xl bg-[#0f1117]">
 
-<div>
-
-### Project Structure
-
-```
-my-app/
-├── src/
-│   ├── components/
-│   ├── screens/
-│   ├── navigation/
-│   ├── utils/
-│   ├── store/
-│   └── App.tsx
-├── assets/
-├── .env
-└── app.json
-```
-
+<!-- Sprint Header -->
+<div class="grid grid-cols-5 bg-[#161b27] border-b border-white/10 font-bold text-center py-2 px-2">
+  <div>Sprint</div>
+  <div>🌐 Frontend</div>
+  <div>⚙️ API</div>
+  <div>🛡️ Admin Panel</div>
+  <div>📱 App</div>
 </div>
 
-<div>
-
-### Key Steps
-
-<v-clicks>
-
-- 📦 **Initialize with Expo**
-  ```bash
-  npx create-expo-app my-app
-  ```
-
-- 📁 **Organize folder structure**
-- 🔐 **Environment configuration**
-- 🧭 **Navigation setup**
-- 🎨 **NativeWind integration**
-
-</v-clicks>
-
+<!-- Sprint 1 -->
+<div class="grid grid-cols-5 border-b border-white/10">
+  <div class="p-3 border-r border-white/10 bg-blue-500/5">
+    <div class="font-bold text-blue-300">Sprint 1</div>
+    <div class="opacity-50 mt-1">Apr 1–8 · 6 days</div>
+  </div>
+  <div class="p-3 border-r border-white/10 space-y-1">
+    <div class="flex gap-1 items-center"><span class="text-green-400">✓</span> <span class="line-through opacity-50">Category listing page</span></div>
+    <div class="flex gap-1 items-center"><span class="text-green-400">✓</span> <span class="line-through opacity-50">Brand listing page</span></div>
+    <div class="flex gap-1 items-center"><span class="text-yellow-400">⏳</span> <span>Search results page</span></div>
+    <div class="flex gap-1 items-center"><span class="text-green-400">✓</span> <span class="line-through opacity-50">Basic SEO structure</span></div>
+  </div>
+  <div class="p-3 border-r border-white/10 space-y-1">
+    <div class="flex gap-1 items-center"><span class="text-red-400">●</span> <span>Flash deals API</span></div>
+    <div class="flex gap-1 items-center"><span class="text-red-400">●</span> <span>Category filter</span></div>
+    <div class="flex gap-1 items-center"><span class="text-yellow-400">⏳</span> <span>Product variant</span></div>
+  </div>
+  <div class="p-3 border-r border-white/10 space-y-1">
+    <div class="flex gap-1 items-center"><span class="text-green-400">✓</span> <span class="line-through opacity-50">Variant system</span></div>
+    <div class="flex gap-1 items-center"><span class="text-green-400">✓</span> <span class="line-through opacity-50">Color image field</span></div>
+    <div class="flex gap-1 items-center"><span class="text-green-400">✓</span> <span class="line-through opacity-50">Home page manage</span></div>
+  </div>
+  <div class="p-3 space-y-1">
+    <div class="flex gap-1 items-center"><span class="text-green-400">✓</span> <span class="line-through opacity-50">Bottom Menu Drawer</span></div>
+    <div class="flex gap-1 items-center"><span class="text-green-400">✓</span> <span class="line-through opacity-50">Home Page</span></div>
+    <div class="flex gap-1 items-center"><span class="text-green-400">✓</span> <span class="line-through opacity-50">Flash Deals</span></div>
+    <div class="flex gap-1 items-center"><span class="text-green-400">✓</span> <span class="line-through opacity-50">Video Reels</span></div>
+  </div>
 </div>
 
+<!-- Sprint 2 -->
+<div class="grid grid-cols-5 border-b border-white/10">
+  <div class="p-3 border-r border-white/10 bg-purple-500/5">
+    <div class="font-bold text-purple-300">Sprint 2</div>
+    <div class="opacity-50 mt-1">Apr 9–16 · 6 days</div>
+  </div>
+  <div class="p-3 border-r border-white/10 space-y-1">
+    <div class="flex gap-1 items-center"><span class="text-green-400">✓</span> <span class="line-through opacity-50">Product info section</span></div>
+    <div class="flex gap-1 items-center"><span class="text-red-400">●</span> <span>Product Gallery</span></div>
+    <div class="flex gap-1 items-center"><span class="text-red-400">●</span> <span>Product variant UI</span></div>
+    <div class="flex gap-1 items-center"><span class="text-green-400">✓</span> <span class="line-through opacity-50">Product reviews</span></div>
+  </div>
+  <div class="p-3 border-r border-white/10 space-y-1">
+    <div class="flex gap-1 items-center"><span class="text-green-400">✓</span> <span class="line-through opacity-50">Search API merge</span></div>
+    <div class="flex gap-1 items-center"><span class="text-green-400">✓</span> <span class="line-through opacity-50">Product variant API</span></div>
+  </div>
+  <div class="p-3 border-r border-white/10 space-y-1">
+    <div class="flex gap-1 items-center"><span class="text-red-400">●</span> <span>Variant system fix</span></div>
+  </div>
+  <div class="p-3 space-y-1">
+    <div class="flex gap-1 items-center"><span class="text-red-400">●</span> <span>Search product page</span></div>
+    <div class="flex gap-1 items-center"><span class="text-red-400">●</span> <span>Product details</span></div>
+    <div class="flex gap-1 items-center"><span class="text-red-400">●</span> <span>Brand Page</span></div>
+  </div>
 </div>
 
-<!--
-A well-organized project structure is crucial for maintainability.
-Start with Expo for easier setup and configuration, then organize your code logically.
--->
-
----
-layout: default
----
-
-# Platform API
-
-Detect and handle platform-specific behavior
-
-<div class="grid grid-cols-2 gap-6 pt-4">
-
-<div>
-
-### Usage
-
-```tsx
-import { Platform } from 'react-native'
-
-// Check platform
-if (Platform.OS === 'ios') {
-  // iOS-specific code
-}
-
-// Platform-specific values
-const padding = Platform.select({
-  ios: 20,
-  android: 16,
-  default: 12
-})
-```
-
-</div>
-
-<div>
-
-### Use Cases
-
-<v-clicks>
-
-- 🎨 **Platform-specific styling**
-  - Different padding/margins
-  - Shadow vs elevation
-
-- 🔐 **Permissions handling**
-  - iOS vs Android flows
-
-- ⚙️ **Native features**
-  - Platform-specific APIs
-
-</v-clicks>
-
+<!-- Sprint 3 -->
+<div class="grid grid-cols-5">
+  <div class="p-3 border-r border-white/10 bg-green-500/5">
+    <div class="font-bold text-green-300">Sprint 3</div>
+    <div class="opacity-50 mt-1">Apr 17–24 · 6 days</div>
+  </div>
+  <div class="p-3 border-r border-white/10 space-y-1">
+    <div class="flex gap-1 items-center"><span class="text-red-400">●</span> <span>Checkout address</span></div>
+    <div class="flex gap-1 items-center"><span class="text-red-400">●</span> <span>Payment gateway</span></div>
+    <div class="flex gap-1 items-center"><span class="text-red-400">●</span> <span>Order success page</span></div>
+  </div>
+  <div class="p-3 border-r border-white/10 opacity-40 italic text-center pt-6">—</div>
+  <div class="p-3 border-r border-white/10 opacity-40 italic text-center pt-6">—</div>
+  <div class="p-3 space-y-1">
+    <div class="flex gap-1 items-center"><span class="text-red-400">●</span> <span>Tag product page</span></div>
+    <div class="flex gap-1 items-center"><span class="text-red-400">●</span> <span>Category page</span></div>
+    <div class="flex gap-1 items-center"><span class="text-red-400">●</span> <span>App Deep Link</span></div>
+  </div>
 </div>
 
 </div>
-
-<!--
-The Platform API helps you write code that adapts to iOS and Android differences.
-Use it for styling adjustments, permission flows, and accessing platform-specific features.
--->
 
 ---
 layout: default
+transition: slide-left
 ---
 
-# Dimensions API
+# Real-Time Dashboard — Developer View
 
-Handle screen sizes and responsive layouts
+<div class="mt-4 rounded-xl overflow-hidden border border-white/10 bg-[#0f1117] text-sm">
 
-<div class="grid grid-cols-2 gap-6 pt-4">
-
-<div>
-
-### Basic Usage
-
-```tsx
-import { Dimensions } from 'react-native'
-
-const { width, height } = Dimensions.get('window')
-
-// Responsive sizing
-const cardWidth = width * 0.9
-
-// Listen to changes
-Dimensions.addEventListener('change', 
-  ({ window, screen }) => {
-    // Handle orientation change
-  }
-)
-```
-
+<div class="flex items-center gap-4 px-5 py-3 bg-[#161b27] border-b border-white/10">
+  <div class="text-white font-bold">👨‍💻 Dev A's Dashboard — Sprint 2</div>
+  <div class="ml-auto text-xs text-green-400">● Connected to Git</div>
 </div>
 
-<div>
+<div class="grid grid-cols-2 gap-4 p-4">
 
-### Use Cases
+  <div>
+    <div class="text-xs opacity-50 uppercase tracking-wider mb-2">Today's Tasks — Day 3</div>
+    <div class="space-y-2">
+      <div class="flex items-center gap-3 p-2 bg-green-500/10 border border-green-500/20 rounded-lg">
+        <span class="text-green-400 text-lg">✓</span>
+        <div>
+          <div class="font-medium">Product listing page</div>
+          <div class="text-xs opacity-50">Committed 2h ago · TASK-07</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-3 p-2 bg-yellow-500/10 border border-yellow-500/20 rounded-lg">
+        <span class="text-yellow-400 text-lg">🔨</span>
+        <div>
+          <div class="font-medium">Product details page</div>
+          <div class="text-xs opacity-50">In progress · No commit yet</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-3 p-2 bg-gray-500/10 border border-white/10 rounded-lg">
+        <span class="opacity-50 text-lg">⏳</span>
+        <div>
+          <div class="font-medium opacity-60">Cart functionality</div>
+          <div class="text-xs opacity-40">Scheduled for tomorrow</div>
+        </div>
+      </div>
+    </div>
+  </div>
 
-<v-clicks>
+  <div>
+    <div class="text-xs opacity-50 uppercase tracking-wider mb-2">Sprint 2 Progress</div>
+    <div class="space-y-2 text-xs">
+      <div>
+        <div class="flex justify-between mb-1"><span>Tasks Done</span><span class="text-green-400">4 / 9</span></div>
+        <div class="bg-white/10 rounded-full h-1.5">
+          <div class="bg-green-400 h-1.5 rounded-full" style="width:44%"></div>
+        </div>
+      </div>
+      <div>
+        <div class="flex justify-between mb-1"><span>Days Elapsed</span><span class="text-blue-400">3 / 6</span></div>
+        <div class="bg-white/10 rounded-full h-1.5">
+          <div class="bg-blue-400 h-1.5 rounded-full" style="width:50%"></div>
+        </div>
+      </div>
+      <div class="mt-3 p-2 bg-orange-500/10 border border-orange-500/20 rounded-lg">
+        <div class="text-orange-300 font-bold">⚠️ Behind Schedule</div>
+        <div class="opacity-60 mt-1">Sprint ends in 3 days. 5 tasks remaining.</div>
+      </div>
+    </div>
+  </div>
 
-- 📱 **Responsive layouts**
-  - Adapt to screen size
-  - Dynamic component sizing
-
-- 🔄 **Orientation changes**
-  - Portrait ↔ Landscape
-  - Adjust UI accordingly
-
-- 📐 **Device-based adjustments**
-  - Tablet vs phone layouts
-  - Scaling calculations
-
-</v-clicks>
-
-</div>
-
-</div>
-
-<!--
-The Dimensions API provides screen dimensions and helps create responsive layouts.
-Listen to dimension changes to handle device rotation and different screen sizes.
--->
-
----
-layout: center
----
-
-# Navigation Patterns
-
-<div class="grid grid-cols-2 gap-12 pt-8">
-
-<div v-click class="text-center">
-  <div class="text-5xl pb-4">📱</div>
-  <div class="text-xl font-bold pb-2">Bottom Tabs</div>
-  <div class="text-sm opacity-75">Primary navigation</div>
-</div>
-
-<div v-click class="text-center">
-  <div class="text-5xl pb-4">☰</div>
-  <div class="text-xl font-bold pb-2">Sidebar Drawer</div>
-  <div class="text-sm opacity-75">Secondary navigation</div>
 </div>
 
 </div>
 
-<!--
-We use two main navigation patterns: Bottom Tabs for primary navigation and Sidebar Drawer for secondary or role-based navigation.
--->
+<div v-click class="mt-3 p-3 bg-blue-500/10 border border-blue-500/20 rounded-xl text-xs text-center">
+  🔗 Every task links to the Git commit that completed it — full traceability for project owners
+</div>
 
 ---
 layout: default
+transition: slide-up
 ---
 
-# Bottom Tabs Navigation
+# Automatic Email & Viber Report
 
-Primary navigation pattern for the app
+When a sprint deadline is reached, the system sends this report automatically:
 
-<div class="grid grid-cols-2 gap-6 pt-4">
+<div class="mt-4 rounded-xl overflow-hidden border border-white/10 bg-[#0f1117] text-xs shadow-xl">
 
-<div>
-
-### Setup
-
-```tsx
-import { createBottomTabNavigator } 
-  from '@react-navigation/bottom-tabs'
-
-const Tab = createBottomTabNavigator()
-
-<Tab.Navigator>
-  <Tab.Screen 
-    name="Home" 
-    component={HomeScreen}
-    options={{
-      tabBarIcon: ({ color }) => (
-        <Icon name="home" color={color} />
-      )
-    }}
-  />
-</Tab.Navigator>
-```
-
+<div class="px-5 py-3 bg-[#161b27] border-b border-white/10 flex justify-between items-center">
+  <div>
+    <div class="text-white font-bold">📧 Sprint 1 Report — Ecommerce Store</div>
+    <div class="opacity-50 mt-0.5">Sent automatically on April 8, 2025 at 11:59 PM</div>
+  </div>
+  <div class="text-green-400 text-xs font-bold bg-green-500/10 border border-green-500/30 px-3 py-1 rounded-full">✅ Sprint Closed</div>
 </div>
 
-<div>
-
-### Features
-
-<v-clicks>
-
-- 👆 **User-friendly pattern**
-  - Familiar to users
-  - Easy thumb access
-
-- 🎨 **Customizable**
-  - Icons and labels
-  - Active/inactive states
-  - Badge support
-
-- 🧭 **Persistent navigation**
-  - Always visible
-  - Quick switching
-
-</v-clicks>
-
-</div>
-
-</div>
-
-<!--
-Bottom tabs provide the main navigation structure. They're familiar to users and provide quick access to primary app sections.
--->
-
----
-layout: default
----
-
-# RefreshControl
-
-Pull-to-refresh functionality
-
-<div class="grid grid-cols-2 gap-6 pt-4">
+<div class="p-5 grid grid-cols-2 gap-4">
 
 <div>
-
-### Implementation
-
-```tsx
-import { 
-  ScrollView, 
-  RefreshControl 
-} from 'react-native'
-
-const [refreshing, setRefreshing] = useState(false)
-
-const onRefresh = async () => {
-  setRefreshing(true)
-  await fetchData()
-  setRefreshing(false)
-}
-
-<ScrollView
-  refreshControl={
-    <RefreshControl
-      refreshing={refreshing}
-      onRefresh={onRefresh}
-    />
-  }
->
-  {/* Content */}
-</ScrollView>
-```
-
+  <div class="text-green-400 font-bold mb-2 uppercase tracking-wider">✅ Completed Tasks (8/11)</div>
+  <div class="space-y-1">
+    <div class="flex justify-between p-1.5 bg-green-500/5 rounded"><span>Category listing page</span><a class="text-blue-400">commit #a3f9</a></div>
+    <div class="flex justify-between p-1.5 bg-green-500/5 rounded"><span>Brand listing page</span><a class="text-blue-400">commit #b19c</a></div>
+    <div class="flex justify-between p-1.5 bg-green-500/5 rounded"><span>Homepage UI layout</span><a class="text-blue-400">commit #c47d</a></div>
+    <div class="flex justify-between p-1.5 bg-green-500/5 rounded"><span>Product variant API</span><a class="text-blue-400">commit #d82e</a></div>
+    <div class="flex justify-between p-1.5 bg-green-500/5 rounded"><span>Color image attribute</span><a class="text-blue-400">commit #e01f</a></div>
+    <div class="flex justify-between p-1.5 bg-green-500/5 rounded"><span>Bottom Menu Drawer</span><a class="text-blue-400">commit #f23a</a></div>
+    <div class="flex justify-between p-1.5 bg-green-500/5 rounded"><span>Flash Deals App</span><a class="text-blue-400">commit #g55b</a></div>
+    <div class="flex justify-between p-1.5 bg-green-500/5 rounded"><span>Home Page App</span><a class="text-blue-400">commit #h61c</a></div>
+  </div>
 </div>
 
 <div>
-
-### Use Cases
-
-<v-clicks>
-
-- 📋 **Lists & feeds**
-  - Update content
-  - Fetch new items
-
-- 📊 **Dashboards**
-  - Refresh data
-  - Update metrics
-
-- 💬 **Chat screens**
-  - Load new messages
-  - Sync conversations
-
-</v-clicks>
-
-<div v-click class="mt-4 p-3 bg-blue-500/10 rounded text-sm">
-Works with ScrollView and FlatList
+  <!-- <div class="text-red-400 font-bold mb-2 uppercase tracking-wider">❌ Incomplete Tasks (3/11)</div>
+  <div class="space-y-1 mb-4">
+    <div class="flex justify-between p-1.5 bg-red-500/5 rounded"><span>Search results page</span><span class="opacity-50">Dev B</span></div>
+    <div class="flex justify-between p-1.5 bg-red-500/5 rounded"><span>Flash deals API</span><span class="opacity-50">Dev C</span></div>
+    <div class="flex justify-between p-1.5 bg-red-500/5 rounded"><span>Category filter API</span><span class="opacity-50">Dev C</span></div>
+  </div> -->
+  <!-- <div class="p-3 bg-yellow-500/10 border border-yellow-500/20 rounded-lg">
+    <div class="text-yellow-300 font-bold mb-1">🔄 Carried to Sprint 2</div>
+    <div class="opacity-60">3 incomplete tasks automatically moved to Sprint 2 planning</div>
+  </div> -->
+  <div class="mt-3 flex flex-col gap-2 p-2 bg-blue-500/10 border border-blue-500/20 rounded-lg text-center">
+    <a class="text-blue-400 cursor-pointer hover:text-blue-500 py-2 bg-blue-500/10 border border-blue-500/20 rounded-lg">→ View Full Dashboard</a>
+    <a class="text-blue-400 cursor-pointer hover:text-blue-500 py-2 bg-blue-500/10 border border-blue-500/20 rounded-lg">→ View Site Preview</a>
+  </div>
 </div>
 
 </div>
 
 </div>
-
-<!--
-RefreshControl provides the familiar pull-to-refresh gesture that users expect in mobile apps.
-It's commonly used in lists, dashboards, and any screen with dynamic content.
--->
-
----
-layout: default
----
-
-# Utils - Shared Utilities
-
-Centralized helper functions and logic
-
-<div class="grid grid-cols-2 gap-6 pt-4">
-
-<div>
-
-### Common Utilities
-
-```ts
-// utils/date.ts
-export const formatDate = (date: Date) => {
-  return date.toLocaleDateString('en-US')
-}
-
-// utils/validation.ts
-export const validateEmail = (email: string) => {
-  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
-}
-
-// utils/api.ts
-export const handleApiError = (error: any) => {
-  // Centralized error handling
-}
-```
-
-</div>
-
-<div>
-
-### Categories
-
-<v-clicks>
-
-- 📅 **Date & time formatting**
-  - Consistent date display
-  - Timezone handling
-
-- ✅ **Validation logic**
-  - Form validation
-  - Data sanitization
-
-- 🌐 **API helpers**
-  - Request formatting
-  - Error handling
-
-- 🔧 **General helpers**
-  - String manipulation
-  - Array operations
-
-</v-clicks>
-
-</div>
-
-</div>
-
-<!--
-Utility functions centralize common logic that's used throughout the app.
-This promotes code reuse and maintains consistency in how operations are performed.
--->
-
----
-layout: default
----
-
-# Linking
-
-Handle deep links and external URLs
-
-<div class="grid grid-cols-2 gap-6 pt-4">
-
-<div>
-
-### Usage
-
-```tsx
-import { Linking } from 'react-native'
-
-// Open external URL
-const openURL = async (url: string) => {
-  const supported = await Linking.canOpenURL(url)
-  if (supported) {
-    await Linking.openURL(url)
-  }
-}
-
-// Handle deep links
-Linking.addEventListener('url', ({ url }) => {
-  // Parse and navigate
-  const route = parseDeepLink(url)
-  navigation.navigate(route)
-})
-```
-
-</div>
-
-<div>
-
-### Use Cases
-
-<v-clicks>
-
-- 🔗 **Deep linking**
-  - Navigate to specific screens
-  - Handle app URLs
-
-- 📧 **Email links**
-  - Open email client
-  - Pre-fill content
-
-- 💳 **Payment redirects**
-  - Return from payment gateway
-  - Handle success/failure
-
-- 🌐 **External websites**
-  - Open in browser
-  - Social media links
-
-</v-clicks>
-
-</div>
-
-</div>
-
-<!--
-The Linking API handles both incoming deep links and outgoing external URLs.
-It's essential for integrating with other apps and handling navigation from external sources.
--->
-
----
-layout: default
----
-
-# Permissions
-
-Handle runtime permissions properly
-
-<div class="grid grid-cols-2 gap-6 pt-4">
-
-<div>
-
-### Example
-
-```tsx
-import * as Permissions from 'expo-permissions'
-
-const requestCameraPermission = async () => {
-  const { status } = await 
-    Permissions.askAsync(
-      Permissions.CAMERA
-    )
-  
-  if (status === 'granted') {
-    // Open camera
-  } else {
-    // Show explanation
-  }
-}
-
-// Check permission status
-const { status } = await 
-  Permissions.getAsync(Permissions.LOCATION)
-```
-
-</div>
-
-<div>
-
-### Common Permissions
-
-<v-clicks>
-
-- 📷 **Camera**
-  - Photo capture
-  - Video recording
-
-- 📍 **Location**
-  - GPS access
-  - Background location
-
-- 📁 **Storage**
-  - File access
-  - Media library
-
-- 🎤 **Microphone**
-  - Audio recording
-
-</v-clicks>
-
-<div v-click class="mt-4 p-3 bg-yellow-500/10 rounded text-sm">
-⚠️ Handle platform differences (iOS vs Android)
-</div>
-
-</div>
-
-</div>
-
-<!--
-Proper permission handling is crucial for user trust and app functionality.
-Always explain why you need permissions and handle denial gracefully.
--->
-
----
-layout: default
----
-
-# AppState
-
-Track app lifecycle and states
-
-<div class="grid grid-cols-2 gap-6 pt-4">
-
-<div>
-
-### Implementation
-
-```tsx
-import { AppState } from 'react-native'
-
-useEffect(() => {
-  const subscription = AppState
-    .addEventListener('change', nextAppState => {
-      
-      if (nextAppState === 'active') {
-        // App came to foreground
-        refreshData()
-      }
-      
-      if (nextAppState === 'background') {
-        // App went to background
-        saveState()
-      }
-    })
-
-  return () => subscription.remove()
-}, [])
-```
-
-</div>
-
-<div>
-
-### Use Cases
-
-<v-clicks>
-
-- 🔄 **Refresh data**
-  - Update when app returns
-  - Sync latest content
-
-- 🔐 **Auto logout**
-  - Security timeout
-  - Session management
-
-- ⏸️ **Pause tasks**
-  - Stop timers
-  - Pause media playback
-
-- 💾 **Save state**
-  - Persist user progress
-  - Cache data
-
-</v-clicks>
-
-</div>
-
-</div>
-
-<!--
-AppState helps you respond to app lifecycle events.
-Use it to refresh data when users return, implement security features, and manage resources efficiently.
--->
-
----
-layout: default
----
-
-# Sidebar Drawer Navigation
-
-Alternative navigation for secondary routes
-
-<div class="grid grid-cols-2 gap-6 pt-4">
-
-<div>
-
-### Setup
-
-```tsx
-import { createDrawerNavigator } 
-  from '@react-navigation/drawer'
-
-const Drawer = createDrawerNavigator()
-
-<Drawer.Navigator
-  drawerContent={(props) => 
-    <CustomDrawer {...props} />
-  }
->
-  <Drawer.Screen name="Profile" />
-  <Drawer.Screen name="Settings" />
-  <Drawer.Screen name="Help" />
-</Drawer.Navigator>
-```
-
-</div>
-
-<div>
-
-### Features
-
-<v-clicks>
-
-- 🎯 **Secondary navigation**
-  - Settings, profile, help
-  - Less frequently used screens
-
-- 🎨 **Custom content**
-  - User info display
-  - Icons and styling
-  - Sections and dividers
-
-- 🔐 **Role-based menus**
-  - Conditional items
-  - Permission-based access
-
-- 🔄 **Combined with tabs**
-  - Drawer + Bottom Tabs
-  - Flexible navigation
-
-</v-clicks>
-
-</div>
-
-</div>
-
-<!--
-Drawer navigation is perfect for secondary routes and settings.
-It can be combined with bottom tabs to create a comprehensive navigation system.
--->
 
 ---
 layout: center
 class: text-center
+transition: fade
 ---
 
-# State Management
+# Notifications & Alerts
 
-<div class="text-xl pt-4 opacity-80">
-Redux Toolkit for predictable state
+<div class="grid grid-cols-3 gap-5 mt-8 max-w-4xl mx-auto text-left">
+
+<div v-click class="bg-red-500/10 border border-red-500/30 rounded-xl p-4">
+  <div class="text-3xl mb-2 text-center">🔴</div>
+  <div class="text-red-400 font-bold mb-2 text-center">Task Overdue</div>
+  <div class="text-xs opacity-75 text-center">Sent when a task passes its scheduled day without a matching commit</div>
+  <div class="mt-3 text-xs bg-black/20 rounded p-2 text-center">→ Dev A + Project Owner notified via Email & Viber</div>
 </div>
 
-<div class="grid grid-cols-3 gap-8 pt-12">
-  <div v-click>
-    <div class="text-4xl pb-2">🏪</div>
-    <div class="text-sm font-bold">Centralized Store</div>
-  </div>
-  <div v-click>
-    <div class="text-4xl pb-2">🔄</div>
-    <div class="text-sm font-bold">Predictable Flow</div>
-  </div>
-  <div v-click>
-    <div class="text-4xl pb-2">🌐</div>
-    <div class="text-sm font-bold">Shared State</div>
-  </div>
+<div v-click class="bg-yellow-500/10 border border-yellow-500/30 rounded-xl p-4">
+  <div class="text-3xl mb-2 text-center">⏰</div>
+  <div class="text-yellow-400 font-bold mb-2 text-center">Sprint Ending Soon</div>
+  <div class="text-xs opacity-75 text-center">Sent 24–48 hours before sprint deadline to all team members</div>
+  <div class="mt-3 text-xs bg-black/20 rounded p-2 text-center">→ Push alert: "2 days left in Sprint 1. 4 tasks pending."</div>
 </div>
 
-<!--
-Redux Toolkit provides a centralized, predictable way to manage application state.
-It's especially useful when state needs to be shared between web and mobile apps.
--->
-
----
-layout: default
----
-
-# Why Redux Toolkit?
-
-Modern Redux with less boilerplate
-
-<div class="grid grid-cols-2 gap-8 pt-4">
-
-<div>
-
-### Benefits
-
-<v-clicks>
-
-- ⚡ **Simplified setup**
-  - Less configuration
-  - Sensible defaults
-
-- 📝 **Less boilerplate**
-  - No action types
-  - Automatic action creators
-
-- ✅ **Built-in best practices**
-  - Immer for immutability
-  - DevTools integration
-
-</v-clicks>
-
-</div>
-
-<div>
-
-<v-clicks>
-
-- 🌐 **Easy async handling**
-  - RTK Query for API calls
-  - Automatic caching
-  - Loading states
-
-- 🔧 **TypeScript support**
-  - Full type safety
-  - Better DX
-
-</v-clicks>
-
+<div v-click class="bg-orange-500/10 border border-orange-500/30 rounded-xl p-4">
+  <div class="text-3xl mb-2 text-center">😴</div>
+  <div class="text-orange-400 font-bold mb-2 text-center">Developer Inactive</div>
+  <div class="text-xs opacity-75 text-center">Sent when a developer hasn't committed for 2+ working days</div>
+  <div class="mt-3 text-xs bg-black/20 rounded p-2 text-center">→ Auto alert to team lead + owner with last activity time</div>
 </div>
 
 </div>
 
-<div v-click class="mt-6 p-4 bg-purple-500/10 rounded">
-
-```ts
-// Create a slice with Redux Toolkit
-const userSlice = createSlice({
-  name: 'user',
-  initialState: { name: '', email: '' },
-  reducers: {
-    setUser: (state, action) => {
-      state.name = action.payload.name
-      state.email = action.payload.email
-    }
-  }
-})
-```
-
+<div v-click class="mt-8 text-sm opacity-70">
+  All notifications sent via <strong>Email</strong> + <strong>Viber</strong> automatically — No manual chasing needed
 </div>
-
-<!--
-Redux Toolkit modernizes Redux by removing boilerplate and providing powerful features like RTK Query.
-It's the recommended way to write Redux logic today.
--->
 
 ---
 layout: default
+transition: slide-left
 ---
 
-# Shared State Architecture
+# Task Carry-Over — Feedback Loop
 
-Organize state for scalability
-
-<div class="grid grid-cols-2 gap-6 pt-4">
+<div class="grid grid-cols-2 gap-10 mt-4">
 
 <div>
 
-### Structure
+### How Tasks Move Forward
 
 ```
-packages/
-  store/
-    slices/
-      auth.slice.ts
-      user.slice.ts
-      properties.slice.ts
-    api/
-      baseApi.ts
-      authApi.ts
-    store.ts
-    hooks.ts
-```
-
-### Usage
-
-```ts
-// In any component
-import { useAppSelector } from '@/store/hooks'
-
-const user = useAppSelector(state => state.user)
+Sprint 1 ends → System checks each task
+  ↓
+Completed → Marked ✅ archived in Sprint 1
+  ↓
+Incomplete → Automatically added to Sprint 2
+  ↓
+Sprint 2 re-plans day-by-day schedule
+including carry-over + new tasks
+  ↓
+Developers notified of updated assignments
 ```
 
 </div>
 
 <div>
 
-### Principles
-
 <v-clicks>
 
-- 📦 **Feature-based slices**
-  - One slice per feature
-  - Clear boundaries
+### Sprint 2 — Carry-Over Example
 
-- 🔄 **Shared between platforms**
-  - Web and mobile use same store
-  - Consistent state logic
+<div class="mt-2 p-3 bg-orange-500/10 border border-orange-500/20 rounded-xl text-sm">
 
-- 🎯 **App-specific extensions**
-  - Base state in shared package
-  - Platform-specific additions
+**Carried from Sprint 1:**
+- 🔄 Search results page *(Dev B)*
+- 🔄 Flash deals API *(Dev C)*
+- 🔄 Category Filter *(Dev C)*
 
-- 🔐 **Common patterns**
-  - Auth state
-  - User preferences
-  - API data caching
+</div>
+
+<div class="mt-3 p-3 bg-blue-500/10 border border-blue-500/20 rounded-xl text-sm">
+
+**New Sprint 2 Tasks Added:**
+- ➕ Product Gallery
+- ➕ Product variant UI
+- ➕ Search API merge
+
+</div>
+
+<div class="mt-3 text-xs opacity-60">
+
+Total Sprint 2 = 3 carry-over + 6 new = 9 tasks
+
+</div>
 
 </v-clicks>
 
@@ -1176,308 +826,295 @@ const user = useAppSelector(state => state.user)
 
 </div>
 
-<!--
-Organize your Redux store by features using slices.
-Share the core state logic between web and mobile while allowing platform-specific extensions.
--->
+---
+layout: default
+transition: slide-up
+---
+
+# Data Architecture
+
+<div class="grid grid-cols-3 gap-4 mt-4 text-xs">
+
+<div class="bg-blue-500/5 border border-blue-500/20 rounded-xl p-4">
+  <div class="text-blue-300 font-bold text-sm mb-3">🗂️ Project</div>
+
+```
+{
+  id: uuid,
+  name: "Ecommerce Store",
+  owner_id: user_id,
+  start_date: "2025-04-01",
+  end_date: "2025-04-30",
+  working_days: [1,2,3,4,7,8...],
+  developers: [dev_a, dev_b, dev_c],
+  segments: ["App","Web","API"],
+  status: "active"
+}
+```
+
+</div>
+
+<div class="bg-green-500/5 border border-green-500/20 rounded-xl p-4">
+  <div class="text-green-300 font-bold text-sm mb-3">📋 Sprint</div>
+
+```
+{
+  id: uuid,
+  project_id: ref,
+  sprint_number: 1,
+  start_date: "2025-04-01",
+  end_date: "2025-04-08",
+  tasks: [task_ids],
+  status: "completed",
+  completion_rate: 72,
+  report_sent: true
+}
+```
+
+</div>
+
+<div class="bg-purple-500/5 border border-purple-500/20 rounded-xl p-4">
+  <div class="text-purple-300 font-bold text-sm mb-3">✅ Task</div>
+
+```
+{
+  id: "TASK-07",
+  title: "Product listing page",
+  description: "...",
+  segment: "App",
+  sprint_id: ref,
+  assigned_to: dev_a,
+  priority: "high",
+  estimated_hours: 4,
+  status: "completed",
+  commit_ref: "#a3f9c2",
+  completed_at: timestamp
+}
+```
+
+</div>
+
+</div>
+
+---
+layout: center
+class: text-center
+transition: fade
+---
+
+# System Architecture
+
+```mermaid
+flowchart TD
+    A[👑 Project Owner] -->|Creates project + tasks| B[SprintFlow App]
+    B -->|Auto-generates| C[Sprint 1, 2, 3...]
+    C -->|Assigns day-wise| D[Developer Dashboard]
+    D -->|Works on task| E[Git Repository]
+    E -->|Webhook on commit| F[Backend Parser]
+    F -->|Matches task ref| G[Task DB]
+    G -->|Auto updates| H[Live Dashboard]
+    H -->|Visible to| A
+    G -->|Sprint deadline hit| I[Email Report Generator]
+    I -->|Auto sends| A
+    G -->|Overdue / inactive| J[Notification Engine]
+    J -->|Email + Viber| D
+    J -->|Email + Viber| A
+```
+
+---
+layout: center
+class: text-center
+transition: slide-left
+---
+
+# Complete User Flow
+
+<div class="grid grid-cols-5 gap-2 mt-8 items-center text-xs max-w-5xl mx-auto">
+
+<div v-click class="bg-blue-500/10 border border-blue-500/30 rounded-xl p-3 text-center">
+  <div class="text-3xl mb-2">🏗️</div>
+  <div class="font-bold text-blue-300">1. Setup</div>
+  <div class="opacity-70 mt-1">Owner creates project, sets dates, adds developers and segments</div>
+</div>
+
+<div v-click class="text-2xl opacity-40">→</div>
+
+<div v-click class="bg-purple-500/10 border border-purple-500/30 rounded-xl p-3 text-center">
+  <div class="text-3xl mb-2">📝</div>
+  <div class="font-bold text-purple-300">2. Input Tasks</div>
+  <div class="opacity-70 mt-1">Owner inputs all tasks per segment. Priorities and descriptions added</div>
+</div>
+
+<div v-click class="text-2xl opacity-40">→</div>
+
+<div v-click class="bg-green-500/10 border border-green-500/30 rounded-xl p-3 text-center">
+  <div class="text-3xl mb-2">🤖</div>
+  <div class="font-bold text-green-300">3. Auto Plan</div>
+  <div class="opacity-70 mt-1">System creates sprints, distributes tasks day-by-day evenly across devs</div>
+</div>
+
+</div>
+
+<div class="grid grid-cols-5 gap-2 mt-4 items-center text-xs max-w-5xl mx-auto">
+
+<div v-click class="bg-yellow-500/10 border border-yellow-500/30 rounded-xl p-3 text-center">
+  <div class="text-3xl mb-2">💻</div>
+  <div class="font-bold text-yellow-300">4. Dev Works</div>
+  <div class="opacity-70 mt-1">Developer sees daily tasks. Makes commits with task references</div>
+</div>
+
+<div v-click class="text-2xl opacity-40">→</div>
+
+<div v-click class="bg-orange-500/10 border border-orange-500/30 rounded-xl p-3 text-center">
+  <div class="text-3xl mb-2">📊</div>
+  <div class="font-bold text-orange-300">5. Live Track</div>
+  <div class="opacity-70 mt-1">Dashboard updates in real-time. Owner sees progress without asking</div>
+</div>
+
+<div v-click class="text-2xl opacity-40">→</div>
+
+<div v-click class="bg-red-500/10 border border-red-500/30 rounded-xl p-3 text-center">
+  <div class="text-3xl mb-2">📩</div>
+  <div class="font-bold text-red-300">6. Auto Report</div>
+  <div class="opacity-70 mt-1">Sprint deadline → Email sent. Incomplete tasks move to next sprint</div>
+</div>
+
+</div>
+
+---
+layout: center
+class: text-center
+transition: fade
+---
+
+# Technology Stack
+
+<div class="grid grid-cols-3 gap-6 mt-8 max-w-4xl mx-auto text-sm">
+
+<div v-click class="bg-blue-500/10 border border-blue-500/30 rounded-xl p-5">
+  <div class="text-4xl mb-3">🖥️</div>
+  <div class="font-bold text-blue-300 mb-2">Frontend</div>
+  <div class="space-y-1 opacity-75 text-xs">
+    <div>React / Next.js</div>
+    <div>TailwindCSS</div>
+    <div>Chart.js / Recharts</div>
+    <div>Real-time via WebSocket</div>
+  </div>
+</div>
+
+<div v-click class="bg-green-500/10 border border-green-500/30 rounded-xl p-5">
+  <div class="text-4xl mb-3">⚙️</div>
+  <div class="font-bold text-green-300 mb-2">Backend</div>
+  <div class="space-y-1 opacity-75 text-xs">
+    <div>Laravel / Node.js</div>
+    <div>PostgreSQL / MySQL</div>
+    <div>Redis for queues</div>
+    <div>GitLab Webhooks</div>
+  </div>
+</div>
+
+<div v-click class="bg-purple-500/10 border border-purple-500/30 rounded-xl p-5">
+  <div class="text-4xl mb-3">🔗</div>
+  <div class="font-bold text-purple-300 mb-2">Integrations</div>
+  <div class="space-y-1 opacity-75 text-xs">
+    <div>GitLab / GitHub API</div>
+    <div>Email (SMTP / SendGrid)</div>
+    <div>Viber Bot API</div>
+    <div>Calendar API</div>
+  </div>
+</div>
+
+</div>
+
+---
+layout: center
+class: text-center
+transition: slide-up
+---
+
+# Key Benefits Summary
+
+<div class="grid grid-cols-2 gap-6 mt-8 max-w-3xl mx-auto text-left text-sm">
+
+<div v-click class="flex gap-3 items-start p-4 bg-white/5 rounded-xl border border-white/10">
+  <span class="text-2xl">⚡</span>
+  <div>
+    <div class="font-bold">80% Less Planning Time</div>
+    <div class="opacity-60 text-xs mt-1">Sprints and task assignments generated in seconds, not hours</div>
+  </div>
+</div>
+
+<div v-click class="flex gap-3 items-start p-4 bg-white/5 rounded-xl border border-white/10">
+  <span class="text-2xl">🎯</span>
+  <div>
+    <div class="font-bold">Zero Manual Status Updates</div>
+    <div class="opacity-60 text-xs mt-1">Git commits drive all task status changes — no Jira, no Trello, no spreadsheets</div>
+  </div>
+</div>
+
+<div v-click class="flex gap-3 items-start p-4 bg-white/5 rounded-xl border border-white/10">
+  <span class="text-2xl">👀</span>
+  <div>
+    <div class="font-bold">Full Owner Visibility</div>
+    <div class="opacity-60 text-xs mt-1">Live dashboard anytime — know exactly what's done and what's pending</div>
+  </div>
+</div>
+
+<div v-click class="flex gap-3 items-start p-4 bg-white/5 rounded-xl border border-white/10">
+  <span class="text-2xl">📩</span>
+  <div>
+    <div class="font-bold">Automated Reports</div>
+    <div class="opacity-60 text-xs mt-1">End-of-sprint emails with commit links sent without anyone pressing a button</div>
+  </div>
+</div>
+
+<div v-click class="flex gap-3 items-start p-4 bg-white/5 rounded-xl border border-white/10">
+  <span class="text-2xl">📅</span>
+  <div>
+    <div class="font-bold">Daily Clarity for Devs</div>
+    <div class="opacity-60 text-xs mt-1">Every developer knows exactly what to do every day, no meetings needed</div>
+  </div>
+</div>
+
+<div v-click class="flex gap-3 items-start p-4 bg-white/5 rounded-xl border border-white/10">
+  <span class="text-2xl">🔄</span>
+  <div>
+    <div class="font-bold">Nothing Gets Lost</div>
+    <div class="opacity-60 text-xs mt-1">Incomplete tasks auto-carry to next sprint — no task falls through the cracks</div>
+  </div>
+</div>
+
+</div>
 
 ---
 layout: center
 class: text-center
 ---
 
-# Frontend Flow Design
+<div class="text-6xl mb-6">🚀</div>
 
-<div class="text-xl pt-4 opacity-80">
-Property Management System
+# SprintFlow
+
+<div class="text-xl opacity-80 mt-2 mb-8">
+  Plan Once. Track Automatically. Report Instantly.
 </div>
 
-<div class="grid grid-cols-2 gap-12 pt-12">
-
-<div v-click class="p-6 bg-blue-500/10 rounded">
-  <div class="text-4xl pb-4">🏠</div>
-  <div class="text-xl font-bold">Property Owner</div>
-  <div class="text-sm opacity-75 pt-2">Manage properties & tenants</div>
+<div class="grid grid-cols-3 gap-4 max-w-2xl mx-auto text-sm mb-10">
+  <div class="bg-blue-500/10 border border-blue-500/30 rounded-xl p-3">
+    🗂️ Auto Sprint Planning
+  </div>
+  <div class="bg-green-500/10 border border-green-500/30 rounded-xl p-3">
+    ⚡ Git Task Tracking
+  </div>
+  <div class="bg-purple-500/10 border border-purple-500/30 rounded-xl p-3">
+    📊 Live Dashboard
+  </div>
 </div>
 
-<div v-click class="p-6 bg-green-500/10 rounded">
-  <div class="text-4xl pb-4">👤</div>
-  <div class="text-xl font-bold">Property Tenant</div>
-  <div class="text-sm opacity-75 pt-2">View property & pay rent</div>
+<div class="opacity-60 text-sm">
+  Automate Planning → Execution → Tracking → Reporting
 </div>
 
+<div class="mt-8 text-xs opacity-40">
+  SprintFlow · Built for Agile Teams
 </div>
-
-<!--
-Our property management system has two distinct user roles with different flows and features.
-Let's explore each role's journey through the app.
--->
-
----
-layout: default
----
-
-# Property Owner Flow
-
-Complete journey for property owners
-
-<v-clicks depth="2">
-
-1. **Registration & Login**
-   - Create account
-   - Verify identity
-   - Setup profile
-
-2. **Property Listing Management**
-   - Add new properties
-   - Edit property details
-   - Upload photos
-   - Set rental terms
-
-3. **Tenant Management**
-   - Invite tenants
-   - Approve applications
-   - View tenant details
-   - Communication
-
-</v-clicks>
-
-<v-clicks depth="2">
-
-4. **Rent & Payment Tracking**
-   - View payment history
-   - Track due dates
-   - Send reminders
-   - Generate reports
-
-5. **Notifications & Reports**
-   - Payment alerts
-   - Maintenance requests
-   - Monthly summaries
-   - Analytics dashboard
-
-</v-clicks>
-
-<!--
-Property owners have comprehensive tools to manage their properties, tenants, and finances.
-The flow is designed to be intuitive and efficient for managing multiple properties.
--->
-
----
-layout: default
----
-
-# Property Tenant Flow
-
-Simplified experience for tenants
-
-<v-clicks depth="2">
-
-1. **Registration & Login**
-   - Create account
-   - Accept invitation
-   - Setup profile
-
-2. **View Assigned Property**
-   - Property details
-   - Lease information
-   - Contact landlord
-   - View documents
-
-3. **Rent Payment**
-   - View due amount
-   - Payment history
-   - Multiple payment methods
-   - Payment receipts
-
-</v-clicks>
-
-<v-clicks depth="2">
-
-4. **Maintenance Requests**
-   - Submit requests
-   - Upload photos
-   - Track status
-   - Communication
-
-5. **Notifications**
-   - Payment reminders
-   - Request updates
-   - Important announcements
-
-</v-clicks>
-
-<!--
-Tenants have a streamlined experience focused on viewing their property, paying rent, and submitting maintenance requests.
-The interface is simple and focused on their specific needs.
--->
-
----
-layout: default
----
-
-# Flow Design Principles
-
-Creating intuitive user experiences
-
-<div class="grid grid-cols-2 gap-8 pt-4">
-
-<div>
-
-<v-clicks>
-
-### 🎯 Role-based Navigation
-- Different menus per role
-- Relevant features only
-- Clear user context
-
-### 🗺️ Clear User Journeys
-- Logical flow progression
-- Minimal steps to complete tasks
-- Guided onboarding
-
-</v-clicks>
-
-</div>
-
-<div>
-
-<v-clicks>
-
-### 🧠 Minimal Cognitive Load
-- Simple, focused screens
-- Progressive disclosure
-- Familiar patterns
-
-### 🎨 Consistent UI Patterns
-- Reusable components
-- Predictable interactions
-- Visual hierarchy
-
-</v-clicks>
-
-</div>
-
-</div>
-
-<div v-click class="mt-8 p-4 bg-blue-500/10 rounded text-center">
-Design with empathy - understand what each user role needs to accomplish
-</div>
-
-<!--
-Good flow design considers the user's mental model and makes their tasks as simple as possible.
-Role-based navigation ensures users only see what's relevant to them.
--->
-
----
-layout: center
-class: text-center
----
-
-# Key Learnings
-
-<div class="grid grid-cols-2 gap-6 pt-8 text-left">
-
-<div>
-
-<v-clicks>
-
-- 📦 **Monorepo improves scalability**
-  - Shared code between platforms
-  - Easier dependency management
-
-- 🧩 **Shared components save time**
-  - Build once, use everywhere
-  - Consistent UX
-
-- ⚡ **NativeWind boosts productivity**
-  - Faster styling
-  - Familiar syntax
-
-</v-clicks>
-
-</div>
-
-<div>
-
-<v-clicks>
-
-- 🧭 **Proper navigation improves UX**
-  - Intuitive user flows
-  - Role-based access
-
-- 🏪 **Shared state simplifies logic**
-  - Centralized data management
-  - Predictable updates
-
-</v-clicks>
-
-</div>
-
-</div>
-
-<!--
-These are the key takeaways from our mobile app setup.
-Each decision was made to improve developer experience and user satisfaction.
--->
-
----
-layout: default
----
-
-# What's Next?
-
-Future improvements and goals
-
-<v-clicks>
-
-- 📚 **Improve shared UI library**
-  - More reusable components
-  - Better documentation
-  - Storybook integration
-
-- 🧪 **Add automated testing**
-  - Unit tests for utilities
-  - Component tests
-  - E2E testing
-
-- ⚡ **Optimize performance**
-  - Code splitting
-  - Image optimization
-  - Reduce bundle size
-
-- 📖 **Better documentation**
-  - Component guidelines
-  - Architecture decisions
-  - Onboarding guides
-
-</v-clicks>
-
-<!--
-We're continuously improving our setup and processes.
-These next steps will help us scale the team and maintain code quality.
--->
-
----
-layout: center
-class: text-center
----
-
-# Thank You
-
-<div class="text-2xl pt-8 pb-4">
-  <span class="font-bold text-blue-500">The Saturday Lab</span>
-</div>
-
-<div class="text-lg opacity-75">
-  Learning • Collaboration • Growth
-</div>
-
-<div class="pt-12 text-sm opacity-50">
-  Questions? Let's discuss!
-</div>
-
-<!--
-Thank you for attending The Saturday Lab.
-Keep learning, keep building, and keep growing together as a team!
--->
