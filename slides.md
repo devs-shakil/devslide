@@ -1,9 +1,9 @@
 ---
 theme: seriph
 background: https://images.unsplash.com/photo-1518770660439-4636190af475?w=1920&q=80
-title: SprintFlow – Automated Sprint Planning & Git Tracking
+title: SprintTracker – Automated Sprint Planning & Git Tracking
 info: |
-  ## SprintFlow
+  ## SprintTracker
   Automated Agile Workflow System
   Sprint Planning · Git Tracking · Auto Reports
 class: text-center
@@ -14,10 +14,10 @@ mdc: true
 ---
 
 <div class="abs-tl m-8">
-  <div class="text-xs opacity-50 uppercase tracking-widest font-bold">SprintFlow</div>
+  <div class="text-xs opacity-50 uppercase tracking-widest font-bold">Sprint Tracker</div>
 </div>
 
-# SprintFlow
+# Sprint Tracker
 
 <div class="text-2xl opacity-80 mt-2 mb-6">Automated Sprint Planning & Git-Based Task Tracking</div>
 
@@ -80,7 +80,7 @@ layout: center
 class: text-center
 transition: fade
 ---
-
+<!-- 
 # ✅ SprintFlow Solves All of This
 
 <div class="grid grid-cols-3 gap-5 mt-8 text-left max-w-4xl mx-auto">
@@ -119,65 +119,15 @@ transition: fade
   <div class="text-3xl mb-2">🔔</div>
   <div class="text-teal-400 font-bold mb-1">Smart Notifications</div>
   <div class="text-xs opacity-75">Alerts for overdue tasks, inactive developers, and sprint deadlines — sent to Viber/Email automatically</div>
-</div>
+</div> -->
 
-</div>
+<!-- </div> -->
 
----
+<!-- ---
 layout: default
-transition: slide-up
----
-
-# User Roles
-
-<div class="grid grid-cols-2 gap-10 mt-4">
-
-<div>
-
-## 👑 Project Owner
-
-<v-clicks>
-
-- **Creates** projects with start/end dates
-- **Inputs** the full monthly task list
-- **Assigns** developers to the project
-- **Views** live owner dashboard
-- **Receives** automated sprint reports
-- Sees progress without asking anyone
-
-</v-clicks>
-
-</div>
-
-<div>
-
-## 👨‍💻 Developer
-
-<v-clicks>
-
-- **Views** their assigned tasks for each sprint
-- **Sees** today's specific tasks clearly
-- **Completes** tasks by making Git commits
-- **Tracks** personal sprint progress
-- Gets notification when tasks are overdue
-- No manual status update needed
-
-</v-clicks>
-
-</div>
-
-</div>
-
-<div v-click class="mt-8 p-4 bg-blue-500/10 rounded-xl border border-blue-500/30 text-sm text-center">
-  💡 Both roles work through one unified system — No separate tools, no spreadsheets
-</div>
-
----
-layout: default
-transition: slide-left
----
-
-# Project Setup Flow
+transition: slide-up -->
+<!-- --- -->
+# Project Input Flow
 
 <div class="grid grid-cols-2 gap-8 mt-4">
 
@@ -330,7 +280,7 @@ Each developer knows exactly what to do every day
 
 | Day | 👨‍💻 Dev A (App) | 👨‍💻 Dev B (Web) | 👨‍💻 Dev C (API) |
 |-----|----------------|----------------|----------------|
-| **Day 1** | Bottom navigation setup | Homepage UI layout | Product CRUD API |
+| **Day 1** | Bottom navigation setup,</br> Top navigation setup | Homepage UI layout | Product CRUD API |
 | **Day 2** | Home screen layout | Category page design | Order management API |
 | **Day 3** | Product listing page | Product page design | User auth API |
 | **Day 4** | Product details page | Search results page | Cart API endpoints |
@@ -428,7 +378,7 @@ layout: default
 transition: slide-left
 ---
 
-# Sprint Dashboard — Owner View
+# Sprint Dashboard 
 
 <div class="mt-4 rounded-xl overflow-hidden border border-white/10 shadow-2xl bg-[#0f1117] text-sm">
 
@@ -436,7 +386,7 @@ transition: slide-left
 <div class="flex items-center gap-4 px-5 py-3 bg-[#161b27] border-b border-white/10">
   <div class="text-white font-bold">🗂️ Ecommerce Store</div>
   <div class="ml-auto flex gap-3 text-xs opacity-60">
-    <span>April 2025</span>
+    <span class="text-white">Deadline: April 2025</span>
     <span class="text-green-400">● Live</span>
   </div>
 </div>
@@ -445,19 +395,19 @@ transition: slide-left
 <div class="grid grid-cols-4 gap-3 p-4">
   <div class="bg-blue-500/10 border border-blue-500/20 rounded-lg p-3 text-center">
     <div class="text-2xl font-bold text-blue-300">24</div>
-    <div class="text-xs opacity-60 mt-1">Total Tasks</div>
+    <div class="text-xs opacity-60 mt-1 text-white">Total Tasks</div>
   </div>
   <div class="bg-green-500/10 border border-green-500/20 rounded-lg p-3 text-center">
-    <div class="text-2xl font-bold text-green-300">14</div>
-    <div class="text-xs opacity-60 mt-1">Completed</div>
+    <div class="text-2xl font-bold text-white">14</div>
+    <div class="text-xs opacity-60 mt-1 text-white">Completed</div>
   </div>
   <div class="bg-yellow-500/10 border border-yellow-500/20 rounded-lg p-3 text-center">
     <div class="text-2xl font-bold text-yellow-300">7</div>
-    <div class="text-xs opacity-60 mt-1">In Progress</div>
+    <div class="text-xs opacity-60 mt-1 text-white">In Progress</div>
   </div>
   <div class="bg-red-500/10 border border-red-500/20 rounded-lg p-3 text-center">
     <div class="text-2xl font-bold text-red-300">3</div>
-    <div class="text-xs opacity-60 mt-1">Pending</div>
+    <div class="text-xs opacity-60 mt-1 text-white">Pending</div>
   </div>
 </div>
 
@@ -507,10 +457,10 @@ transition: slide-up
 
 # Project Sprint View 
 
-<div class="mt-2 rounded-xl overflow-hidden border border-white/10 text-xs shadow-2xl bg-[#0f1117]">
+<div class="mt-2 rounded-xl overflow-hidden border  border-gray-300 text-xs shadow-sm  bg-gray-200">
 
 <!-- Sprint Header -->
-<div class="grid grid-cols-5 bg-[#161b27] border-b border-white/10 font-bold text-center py-2 px-2">
+<div class="grid grid-cols-5  border-b  border-gray-300 font-bold text-center py-2 px-2">
   <div>Sprint</div>
   <div>🌐 Frontend</div>
   <div>⚙️ API</div>
@@ -519,52 +469,52 @@ transition: slide-up
 </div>
 
 <!-- Sprint 1 -->
-<div class="grid grid-cols-5 border-b border-white/10">
-  <div class="p-3 border-r border-white/10 bg-blue-500/5">
-    <div class="font-bold text-blue-300">Sprint 1</div>
+<div class="grid grid-cols-5 border-b  border-gray-300">
+  <div class="p-3 border-r  border-gray-300 ">
+    <div class="font-bold ">Sprint 1</div>
     <div class="opacity-50 mt-1">Apr 1–8 · 6 days</div>
   </div>
-  <div class="p-3 border-r border-white/10 space-y-1">
-    <div class="flex gap-1 items-center"><span class="text-green-400">✓</span> <span class="line-through opacity-50">Category listing page</span></div>
-    <div class="flex gap-1 items-center"><span class="text-green-400">✓</span> <span class="line-through opacity-50">Brand listing page</span></div>
+  <div class="p-3 border-r border-gray-300 space-y-1 ">
+    <div class="flex gap-1 items-center"><span class="">✓</span> <span class="line-through opacity-50">Category listing page</span></div>
+    <div class="flex gap-1 items-center"><span class="">✓</span> <span class="line-through opacity-50">Brand listing page</span></div>
     <div class="flex gap-1 items-center"><span class="text-yellow-400">⏳</span> <span>Search results page</span></div>
-    <div class="flex gap-1 items-center"><span class="text-green-400">✓</span> <span class="line-through opacity-50">Basic SEO structure</span></div>
+    <div class="flex gap-1 items-center"><span class="">✓</span> <span class="line-through opacity-50">Basic SEO structure</span></div>
   </div>
-  <div class="p-3 border-r border-white/10 space-y-1">
+  <div class="p-3 border-r border-gray-300 space-y-1">
     <div class="flex gap-1 items-center"><span class="text-red-400">●</span> <span>Flash deals API</span></div>
     <div class="flex gap-1 items-center"><span class="text-red-400">●</span> <span>Category filter</span></div>
     <div class="flex gap-1 items-center"><span class="text-yellow-400">⏳</span> <span>Product variant</span></div>
   </div>
-  <div class="p-3 border-r border-white/10 space-y-1">
-    <div class="flex gap-1 items-center"><span class="text-green-400">✓</span> <span class="line-through opacity-50">Variant system</span></div>
-    <div class="flex gap-1 items-center"><span class="text-green-400">✓</span> <span class="line-through opacity-50">Color image field</span></div>
-    <div class="flex gap-1 items-center"><span class="text-green-400">✓</span> <span class="line-through opacity-50">Home page manage</span></div>
+  <div class="p-3 border-r border-gray-300 space-y-1">
+    <div class="flex gap-1 items-center"><span class="">✓</span> <span class="line-through opacity-50">Variant system</span></div>
+    <div class="flex gap-1 items-center"><span class="">✓</span> <span class="line-through opacity-50">Color image field</span></div>
+    <div class="flex gap-1 items-center"><span class="">✓</span> <span class="line-through opacity-50">Home page manage</span></div>
   </div>
   <div class="p-3 space-y-1">
-    <div class="flex gap-1 items-center"><span class="text-green-400">✓</span> <span class="line-through opacity-50">Bottom Menu Drawer</span></div>
-    <div class="flex gap-1 items-center"><span class="text-green-400">✓</span> <span class="line-through opacity-50">Home Page</span></div>
-    <div class="flex gap-1 items-center"><span class="text-green-400">✓</span> <span class="line-through opacity-50">Flash Deals</span></div>
-    <div class="flex gap-1 items-center"><span class="text-green-400">✓</span> <span class="line-through opacity-50">Video Reels</span></div>
+    <div class="flex gap-1 items-center"><span class="">✓</span> <span class="line-through opacity-50">Bottom Menu Drawer</span></div>
+    <div class="flex gap-1 items-center"><span class="">✓</span> <span class="line-through opacity-50">Home Page</span></div>
+    <div class="flex gap-1 items-center"><span class="">✓</span> <span class="line-through opacity-50">Flash Deals</span></div>
+    <div class="flex gap-1 items-center"><span class="">✓</span> <span class="line-through opacity-50">Video Reels</span></div>
   </div>
 </div>
 
 <!-- Sprint 2 -->
-<div class="grid grid-cols-5 border-b border-white/10">
-  <div class="p-3 border-r border-white/10 bg-purple-500/5">
+<div class="grid grid-cols-5 border-b border-gray-300">
+  <div class="p-3 border-r border-gray-300 bg-purple-500/5">
     <div class="font-bold text-purple-300">Sprint 2</div>
     <div class="opacity-50 mt-1">Apr 9–16 · 6 days</div>
   </div>
-  <div class="p-3 border-r border-white/10 space-y-1">
+  <div class="p-3 border-r border-gray-300 space-y-1">
     <div class="flex gap-1 items-center"><span class="text-green-400">✓</span> <span class="line-through opacity-50">Product info section</span></div>
     <div class="flex gap-1 items-center"><span class="text-red-400">●</span> <span>Product Gallery</span></div>
     <div class="flex gap-1 items-center"><span class="text-red-400">●</span> <span>Product variant UI</span></div>
     <div class="flex gap-1 items-center"><span class="text-green-400">✓</span> <span class="line-through opacity-50">Product reviews</span></div>
   </div>
-  <div class="p-3 border-r border-white/10 space-y-1">
+  <div class="p-3 border-r border-gray-300 space-y-1">
     <div class="flex gap-1 items-center"><span class="text-green-400">✓</span> <span class="line-through opacity-50">Search API merge</span></div>
     <div class="flex gap-1 items-center"><span class="text-green-400">✓</span> <span class="line-through opacity-50">Product variant API</span></div>
   </div>
-  <div class="p-3 border-r border-white/10 space-y-1">
+  <div class="p-3 border-r border-gray-300 space-y-1">
     <div class="flex gap-1 items-center"><span class="text-red-400">●</span> <span>Variant system fix</span></div>
   </div>
   <div class="p-3 space-y-1">
@@ -603,7 +553,7 @@ transition: slide-left
 
 # Real-Time Dashboard — Developer View
 
-<div class="mt-4 rounded-xl overflow-hidden border border-white/10 bg-[#0f1117] text-sm">
+<div class="mt-4 rounded-xl overflow-hidden border border-white/10 bg-gray-200 text-sm">
 
 <div class="flex items-center gap-4 px-5 py-3 bg-[#161b27] border-b border-white/10">
   <div class="text-white font-bold">👨‍💻 Dev A's Dashboard — Sprint 2</div>
@@ -678,39 +628,39 @@ transition: slide-up
 
 When a sprint deadline is reached, the system sends this report automatically:
 
-<div class="mt-4 rounded-xl overflow-hidden border border-white/10 bg-[#0f1117] text-xs shadow-xl">
+<div class="mt-4 rounded-xl overflow-hidden border border-white/10 bg-gray-200 text-xs shadow-xl">
 
 <div class="px-5 py-3 bg-[#161b27] border-b border-white/10 flex justify-between items-center">
   <div>
     <div class="text-white font-bold">📧 Sprint 1 Report — Ecommerce Store</div>
-    <div class="opacity-50 mt-0.5">Sent automatically on April 8, 2025 at 11:59 PM</div>
+    <div class="opacity-50 mt-0.5 text-gray-100" >Sent automatically on April 8, 2025 at 11:59 PM</div>
   </div>
-  <div class="text-green-400 text-xs font-bold bg-green-500/10 border border-green-500/30 px-3 py-1 rounded-full">✅ Sprint Closed</div>
+  
 </div>
 
 <div class="p-5 grid grid-cols-2 gap-4">
 
 <div>
   <div class="text-green-400 font-bold mb-2 uppercase tracking-wider">✅ Completed Tasks (8/11)</div>
-  <div class="space-y-1">
-    <div class="flex justify-between p-1.5 bg-green-500/5 rounded"><span>Category listing page</span><a class="text-blue-400">commit #a3f9</a></div>
-    <div class="flex justify-between p-1.5 bg-green-500/5 rounded"><span>Brand listing page</span><a class="text-blue-400">commit #b19c</a></div>
-    <div class="flex justify-between p-1.5 bg-green-500/5 rounded"><span>Homepage UI layout</span><a class="text-blue-400">commit #c47d</a></div>
-    <div class="flex justify-between p-1.5 bg-green-500/5 rounded"><span>Product variant API</span><a class="text-blue-400">commit #d82e</a></div>
-    <div class="flex justify-between p-1.5 bg-green-500/5 rounded"><span>Color image attribute</span><a class="text-blue-400">commit #e01f</a></div>
-    <div class="flex justify-between p-1.5 bg-green-500/5 rounded"><span>Bottom Menu Drawer</span><a class="text-blue-400">commit #f23a</a></div>
-    <div class="flex justify-between p-1.5 bg-green-500/5 rounded"><span>Flash Deals App</span><a class="text-blue-400">commit #g55b</a></div>
-    <div class="flex justify-between p-1.5 bg-green-500/5 rounded"><span>Home Page App</span><a class="text-blue-400">commit #h61c</a></div>
-  </div>
+  <ul class="space-y-1 list-disc">
+    <li class="flex items-center gap-2"><span class="w-1 h-1 bg-gray rounded-full"></span><span>Category listing page</span></li>
+    <li class="flex items-center gap-2 "><span class="w-1 h-1 bg-gray rounded-full"></span><span>Brand listing page</span></li>
+    <li class="flex items-center gap-2 "><span class="w-1 h-1 bg-gray rounded-full"></span><span>Homepage UI layout</span></li>
+    <li class="flex items-center gap-2 "><span class="w-1 h-1 bg-gray rounded-full"></span><span>Product variant API</span></li>
+    <li class="flex items-center gap-2 "><span class="w-1 h-1 bg-gray rounded-full"></span><span>Color image attribute</span></li>
+    <li class="flex items-center gap-2 "><span class="w-1 h-1 bg-gray rounded-full"></span><span>Bottom Menu Drawer</span></li>
+    <li class="flex items-center gap-2 "><span class="w-1 h-1 bg-gray rounded-full"></span><span>Flash Deals App</span></li>
+    <li class="flex items-center gap-2 "><span class="w-1 h-1 bg-gray rounded-full"></span><span>Home Page App</span></li>
+  </ul>
 </div>
 
 <div>
-  <!-- <div class="text-red-400 font-bold mb-2 uppercase tracking-wider">❌ Incomplete Tasks (3/11)</div>
+  <div class="text-red-400 font-bold mb-2 uppercase tracking-wider">❌ Incomplete Tasks (3/11)</div>
   <div class="space-y-1 mb-4">
     <div class="flex justify-between p-1.5 bg-red-500/5 rounded"><span>Search results page</span><span class="opacity-50">Dev B</span></div>
     <div class="flex justify-between p-1.5 bg-red-500/5 rounded"><span>Flash deals API</span><span class="opacity-50">Dev C</span></div>
     <div class="flex justify-between p-1.5 bg-red-500/5 rounded"><span>Category filter API</span><span class="opacity-50">Dev C</span></div>
-  </div> -->
+  </div>
   <!-- <div class="p-3 bg-yellow-500/10 border border-yellow-500/20 rounded-lg">
     <div class="text-yellow-300 font-bold mb-1">🔄 Carried to Sprint 2</div>
     <div class="opacity-60">3 incomplete tasks automatically moved to Sprint 2 planning</div>
@@ -731,306 +681,6 @@ class: text-center
 transition: fade
 ---
 
-# Notifications & Alerts
-
-<div class="grid grid-cols-3 gap-5 mt-8 max-w-4xl mx-auto text-left">
-
-<div v-click class="bg-red-500/10 border border-red-500/30 rounded-xl p-4">
-  <div class="text-3xl mb-2 text-center">🔴</div>
-  <div class="text-red-400 font-bold mb-2 text-center">Task Overdue</div>
-  <div class="text-xs opacity-75 text-center">Sent when a task passes its scheduled day without a matching commit</div>
-  <div class="mt-3 text-xs bg-black/20 rounded p-2 text-center">→ Dev A + Project Owner notified via Email & Viber</div>
-</div>
-
-<div v-click class="bg-yellow-500/10 border border-yellow-500/30 rounded-xl p-4">
-  <div class="text-3xl mb-2 text-center">⏰</div>
-  <div class="text-yellow-400 font-bold mb-2 text-center">Sprint Ending Soon</div>
-  <div class="text-xs opacity-75 text-center">Sent 24–48 hours before sprint deadline to all team members</div>
-  <div class="mt-3 text-xs bg-black/20 rounded p-2 text-center">→ Push alert: "2 days left in Sprint 1. 4 tasks pending."</div>
-</div>
-
-<div v-click class="bg-orange-500/10 border border-orange-500/30 rounded-xl p-4">
-  <div class="text-3xl mb-2 text-center">😴</div>
-  <div class="text-orange-400 font-bold mb-2 text-center">Developer Inactive</div>
-  <div class="text-xs opacity-75 text-center">Sent when a developer hasn't committed for 2+ working days</div>
-  <div class="mt-3 text-xs bg-black/20 rounded p-2 text-center">→ Auto alert to team lead + owner with last activity time</div>
-</div>
-
-</div>
-
-<div v-click class="mt-8 text-sm opacity-70">
-  All notifications sent via <strong>Email</strong> + <strong>Viber</strong> automatically — No manual chasing needed
-</div>
-
----
-layout: default
-transition: slide-left
----
-
-# Task Carry-Over — Feedback Loop
-
-<div class="grid grid-cols-2 gap-10 mt-4">
-
-<div>
-
-### How Tasks Move Forward
-
-```
-Sprint 1 ends → System checks each task
-  ↓
-Completed → Marked ✅ archived in Sprint 1
-  ↓
-Incomplete → Automatically added to Sprint 2
-  ↓
-Sprint 2 re-plans day-by-day schedule
-including carry-over + new tasks
-  ↓
-Developers notified of updated assignments
-```
-
-</div>
-
-<div>
-
-<v-clicks>
-
-### Sprint 2 — Carry-Over Example
-
-<div class="mt-2 p-3 bg-orange-500/10 border border-orange-500/20 rounded-xl text-sm">
-
-**Carried from Sprint 1:**
-- 🔄 Search results page *(Dev B)*
-- 🔄 Flash deals API *(Dev C)*
-- 🔄 Category Filter *(Dev C)*
-
-</div>
-
-<div class="mt-3 p-3 bg-blue-500/10 border border-blue-500/20 rounded-xl text-sm">
-
-**New Sprint 2 Tasks Added:**
-- ➕ Product Gallery
-- ➕ Product variant UI
-- ➕ Search API merge
-
-</div>
-
-<div class="mt-3 text-xs opacity-60">
-
-Total Sprint 2 = 3 carry-over + 6 new = 9 tasks
-
-</div>
-
-</v-clicks>
-
-</div>
-
-</div>
-
----
-layout: default
-transition: slide-up
----
-
-# Data Architecture
-
-<div class="grid grid-cols-3 gap-4 mt-4 text-xs">
-
-<div class="bg-blue-500/5 border border-blue-500/20 rounded-xl p-4">
-  <div class="text-blue-300 font-bold text-sm mb-3">🗂️ Project</div>
-
-```
-{
-  id: uuid,
-  name: "Ecommerce Store",
-  owner_id: user_id,
-  start_date: "2025-04-01",
-  end_date: "2025-04-30",
-  working_days: [1,2,3,4,7,8...],
-  developers: [dev_a, dev_b, dev_c],
-  segments: ["App","Web","API"],
-  status: "active"
-}
-```
-
-</div>
-
-<div class="bg-green-500/5 border border-green-500/20 rounded-xl p-4">
-  <div class="text-green-300 font-bold text-sm mb-3">📋 Sprint</div>
-
-```
-{
-  id: uuid,
-  project_id: ref,
-  sprint_number: 1,
-  start_date: "2025-04-01",
-  end_date: "2025-04-08",
-  tasks: [task_ids],
-  status: "completed",
-  completion_rate: 72,
-  report_sent: true
-}
-```
-
-</div>
-
-<div class="bg-purple-500/5 border border-purple-500/20 rounded-xl p-4">
-  <div class="text-purple-300 font-bold text-sm mb-3">✅ Task</div>
-
-```
-{
-  id: "TASK-07",
-  title: "Product listing page",
-  description: "...",
-  segment: "App",
-  sprint_id: ref,
-  assigned_to: dev_a,
-  priority: "high",
-  estimated_hours: 4,
-  status: "completed",
-  commit_ref: "#a3f9c2",
-  completed_at: timestamp
-}
-```
-
-</div>
-
-</div>
-
----
-layout: center
-class: text-center
-transition: fade
----
-
-# System Architecture
-
-```mermaid
-flowchart TD
-    A[👑 Project Owner] -->|Creates project + tasks| B[SprintFlow App]
-    B -->|Auto-generates| C[Sprint 1, 2, 3...]
-    C -->|Assigns day-wise| D[Developer Dashboard]
-    D -->|Works on task| E[Git Repository]
-    E -->|Webhook on commit| F[Backend Parser]
-    F -->|Matches task ref| G[Task DB]
-    G -->|Auto updates| H[Live Dashboard]
-    H -->|Visible to| A
-    G -->|Sprint deadline hit| I[Email Report Generator]
-    I -->|Auto sends| A
-    G -->|Overdue / inactive| J[Notification Engine]
-    J -->|Email + Viber| D
-    J -->|Email + Viber| A
-```
-
----
-layout: center
-class: text-center
-transition: slide-left
----
-
-# Complete User Flow
-
-<div class="grid grid-cols-5 gap-2 mt-8 items-center text-xs max-w-5xl mx-auto">
-
-<div v-click class="bg-blue-500/10 border border-blue-500/30 rounded-xl p-3 text-center">
-  <div class="text-3xl mb-2">🏗️</div>
-  <div class="font-bold text-blue-300">1. Setup</div>
-  <div class="opacity-70 mt-1">Owner creates project, sets dates, adds developers and segments</div>
-</div>
-
-<div v-click class="text-2xl opacity-40">→</div>
-
-<div v-click class="bg-purple-500/10 border border-purple-500/30 rounded-xl p-3 text-center">
-  <div class="text-3xl mb-2">📝</div>
-  <div class="font-bold text-purple-300">2. Input Tasks</div>
-  <div class="opacity-70 mt-1">Owner inputs all tasks per segment. Priorities and descriptions added</div>
-</div>
-
-<div v-click class="text-2xl opacity-40">→</div>
-
-<div v-click class="bg-green-500/10 border border-green-500/30 rounded-xl p-3 text-center">
-  <div class="text-3xl mb-2">🤖</div>
-  <div class="font-bold text-green-300">3. Auto Plan</div>
-  <div class="opacity-70 mt-1">System creates sprints, distributes tasks day-by-day evenly across devs</div>
-</div>
-
-</div>
-
-<div class="grid grid-cols-5 gap-2 mt-4 items-center text-xs max-w-5xl mx-auto">
-
-<div v-click class="bg-yellow-500/10 border border-yellow-500/30 rounded-xl p-3 text-center">
-  <div class="text-3xl mb-2">💻</div>
-  <div class="font-bold text-yellow-300">4. Dev Works</div>
-  <div class="opacity-70 mt-1">Developer sees daily tasks. Makes commits with task references</div>
-</div>
-
-<div v-click class="text-2xl opacity-40">→</div>
-
-<div v-click class="bg-orange-500/10 border border-orange-500/30 rounded-xl p-3 text-center">
-  <div class="text-3xl mb-2">📊</div>
-  <div class="font-bold text-orange-300">5. Live Track</div>
-  <div class="opacity-70 mt-1">Dashboard updates in real-time. Owner sees progress without asking</div>
-</div>
-
-<div v-click class="text-2xl opacity-40">→</div>
-
-<div v-click class="bg-red-500/10 border border-red-500/30 rounded-xl p-3 text-center">
-  <div class="text-3xl mb-2">📩</div>
-  <div class="font-bold text-red-300">6. Auto Report</div>
-  <div class="opacity-70 mt-1">Sprint deadline → Email sent. Incomplete tasks move to next sprint</div>
-</div>
-
-</div>
-
----
-layout: center
-class: text-center
-transition: fade
----
-
-# Technology Stack
-
-<div class="grid grid-cols-3 gap-6 mt-8 max-w-4xl mx-auto text-sm">
-
-<div v-click class="bg-blue-500/10 border border-blue-500/30 rounded-xl p-5">
-  <div class="text-4xl mb-3">🖥️</div>
-  <div class="font-bold text-blue-300 mb-2">Frontend</div>
-  <div class="space-y-1 opacity-75 text-xs">
-    <div>React / Next.js</div>
-    <div>TailwindCSS</div>
-    <div>Chart.js / Recharts</div>
-    <div>Real-time via WebSocket</div>
-  </div>
-</div>
-
-<div v-click class="bg-green-500/10 border border-green-500/30 rounded-xl p-5">
-  <div class="text-4xl mb-3">⚙️</div>
-  <div class="font-bold text-green-300 mb-2">Backend</div>
-  <div class="space-y-1 opacity-75 text-xs">
-    <div>Laravel / Node.js</div>
-    <div>PostgreSQL / MySQL</div>
-    <div>Redis for queues</div>
-    <div>GitLab Webhooks</div>
-  </div>
-</div>
-
-<div v-click class="bg-purple-500/10 border border-purple-500/30 rounded-xl p-5">
-  <div class="text-4xl mb-3">🔗</div>
-  <div class="font-bold text-purple-300 mb-2">Integrations</div>
-  <div class="space-y-1 opacity-75 text-xs">
-    <div>GitLab / GitHub API</div>
-    <div>Email (SMTP / SendGrid)</div>
-    <div>Viber Bot API</div>
-    <div>Calendar API</div>
-  </div>
-</div>
-
-</div>
-
----
-layout: center
-class: text-center
-transition: slide-up
----
 
 # Key Benefits Summary
 
@@ -1086,35 +736,4 @@ transition: slide-up
 
 </div>
 
----
-layout: center
-class: text-center
----
 
-<div class="text-6xl mb-6">🚀</div>
-
-# SprintFlow
-
-<div class="text-xl opacity-80 mt-2 mb-8">
-  Plan Once. Track Automatically. Report Instantly.
-</div>
-
-<div class="grid grid-cols-3 gap-4 max-w-2xl mx-auto text-sm mb-10">
-  <div class="bg-blue-500/10 border border-blue-500/30 rounded-xl p-3">
-    🗂️ Auto Sprint Planning
-  </div>
-  <div class="bg-green-500/10 border border-green-500/30 rounded-xl p-3">
-    ⚡ Git Task Tracking
-  </div>
-  <div class="bg-purple-500/10 border border-purple-500/30 rounded-xl p-3">
-    📊 Live Dashboard
-  </div>
-</div>
-
-<div class="opacity-60 text-sm">
-  Automate Planning → Execution → Tracking → Reporting
-</div>
-
-<div class="mt-8 text-xs opacity-40">
-  SprintFlow · Built for Agile Teams
-</div>
